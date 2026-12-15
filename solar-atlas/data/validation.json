@@ -1,0 +1,101 @@
+{
+  "archive_years": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "temporal": {
+    "model": "Ridge",
+    "baseline": "Site monthly mean using prior years",
+    "test_years": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "ml_mae": 0.3062,
+    "baseline_mae": 0.3121,
+    "skill": 0.0187,
+    "samples": 178560
+  },
+  "spatial": {
+    "model": "Histogram gradient boosting",
+    "baseline": "Inverse-distance weighted four closest training cells",
+    "features": [
+      "longitude",
+      "latitude",
+      "season sine",
+      "season cosine",
+      "T2M climatology",
+      "grid elevation",
+      "cloud cover",
+      "aerosol optical depth"
+    ],
+    "block_degrees": 4,
+    "buffer_degrees": 1,
+    "folds": 4,
+    "ml_mae": 0.156,
+    "baseline_mae": 0.2281,
+    "skill": 0.3159,
+    "samples": 11904
+  },
+  "plant": {
+    "plant": "SJVN Charanka Solar Power Station",
+    "capacity_mw": 5.6,
+    "training_fy": [
+      "2017\u201318",
+      "2018\u201319",
+      "2022\u201323"
+    ],
+    "factor": 0.8866,
+    "holdout": [
+      {
+        "fy": "2023\u201324",
+        "measured_mwh": 8842,
+        "modeled_mwh": 8290.3,
+        "calibrated_mwh": 7350.0
+      },
+      {
+        "fy": "2024\u201325",
+        "measured_mwh": 8760,
+        "modeled_mwh": 8323.2,
+        "calibrated_mwh": 7379.2
+      }
+    ],
+    "holdout_mae_mwh": 494.3,
+    "calibrated_mae_mwh": 1436.4
+  }
+}

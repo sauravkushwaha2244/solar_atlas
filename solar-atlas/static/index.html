@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Surya Atlas · India solar intelligence</title><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><script defer src="/charts.js"></script><script defer src="/leaflet.js"></script><script defer src="/supabase.js"></script><script defer src="/ui.js"></script></head><body><header><a class="brand" href="/"><i>☀</i> Surya Atlas</a><nav><a href="/">Overview</a><a href="/app">Workspace</a><a href="/methods">Methodology</a></nav><a class="login" id="userlink" href="/login">Sign in ↗</a></header>
+<main><section id="home" hidden><div class="hero"><img src="/field.jpg" alt="Solar panels across a sunny landscape"><div class="shade"></div><div class="herocopy"><div class="eyebrow light"><b></b> India solar intelligence</div><h1>Explore India’s<br>solar potential.</h1><p>Explore 25 years of solar weather and model the investment behind a solar plant anywhere in India.</p><a class="primary" href="/app">Explore the atlas <span>↗</span></a></div><div class="credit">Photography · Unsplash</div></div>
+<div class="sectionhead"><div><div class="eyebrow"><b></b> Resource explorer</div><h2>Solar outlook</h2></div><label class="citylabel">Reference site <select id="homeCity"></select></label></div>
+<div class="outlook"><article class="plotcard"><div class="cardhead"><div><h3>Monthly irradiation</h3><small>Average daily sunlight · kWh/m²/day</small></div><span class="tag">2001–2025</span></div><div id="homeChart" class="chart"></div></article><article class="summary"><div class="eyebrow">Selected site</div><h3 id="homeName">Loading…</h3><div class="rule"></div><small>P50 annual generation</small><div class="big" id="homeEnergy">—</div><small>at 1 MW DC · 78% performance ratio</small><a href="/app" id="homeOpen">Assess this site <span>→</span></a></article></div></section>
+<section id="app" hidden><div class="sectionhead"><div><div class="eyebrow"><b></b> Site workspace</div><h1>Site assessment</h1></div><button id="save">Save scenario</button></div><div id="saveMsg" role="status"></div>
+<div class="workgrid"><aside class="panel site-sidebar"><h3>Site & assumptions</h3><form id="siteform"><label>Search Indian places<input id="place" list="places" placeholder="City or town name" autocomplete="off"><datalist id="places"></datalist></label><label>Reference sites<select id="siteCity"></select></label><div class="pair"><label>Latitude<input name="lat" type="number" min="6" max="38" step="any" required></label><label>Longitude<input name="lon" type="number" min="67" max="98" step="any" required></label></div><div id="map" aria-label="Map of India for site selection"></div><small>Select a point on the map or enter coordinates.</small><h4>Cost &amp; project assumptions</h4><div id="inputs"></div><button class="primary" type="submit">Calculate assessment →</button></form></aside><div><div class="stats"><div><small>P50 annual output</small><strong id="output">—</strong><small id="p90Output"></small></div><div><small>P50 net present value</small><strong id="npv">—</strong><small id="p90Npv"></small></div><div><small>Simple payback</small><strong id="pay">—</strong></div></div><article class="panel"><div class="cardhead"><h3>Scenario analysis</h3><select id="view"><option>Solar profile</option><option>Irradiation history</option><option>Annual generation history</option><option>Temperature adjustment</option><option>Discounted cash flow</option><option>Temperature history</option></select></div><div class="chart tall" id="analysisChart"></div><small id="siteDetails"></small></article><article class="panel"><div class="cardhead"><h3>Ground conditions</h3><button id="terrain">Check terrain</button></div><p id="terrainText">Sample local elevation and slope around the assessed coordinates.</p></article>
+<article class="panel" aria-labelledby="financeTitle">
+  <h3 id="financeTitle">Project finance</h3>
+  <dl class="live-metrics finance-metrics">
+    <div><dt>Upfront capex</dt><dd id="financeCapex">—</dd></div>
+    <div><dt>Project IRR</dt><dd id="projectIrr">—</dd></div>
+    <div><dt>Pre-tax LCOE</dt><dd id="projectLcoe">—</dd></div>
+    <div><dt>NPV breakeven tariff</dt><dd id="breakEven">—</dd></div>
+  </dl>
+  <small>Project NPV, IRR and payback use unlevered cash flow after the entered tax. LCOE uses discounted pre-tax costs and delivered energy.</small>
+  <details><summary>Capital cost breakdown</summary>
+    <table class="finance-table"><thead><tr><th scope="col">Component</th><th scope="col">₹ crore</th></tr></thead><tbody id="capexRows"></tbody></table>
+    <p id="replacementSummary"></p>
+  </details>
+  <div id="debtMetrics" hidden>
+    <h4>Debt and equity</h4>
+    <dl class="live-metrics">
+      <div><dt>Initial debt</dt><dd id="debtAmount"></dd></div>
+      <div><dt>Initial equity</dt><dd id="equityAmount"></dd></div>
+      <div><dt>Equity IRR</dt><dd id="equityIrr"></dd></div>
+      <div><dt>Minimum DSCR</dt><dd id="minimumDscr"></dd></div>
+      <div><dt>Mean annual DSCR</dt><dd id="averageDscr"></dd></div>
+    </dl>
+    <small>DSCR uses cash available after operating costs, taxes and scheduled replacement.</small>
+  </div>
+</article>
+<article class="panel" aria-labelledby="tornadoTitle">
+  <h3 id="tornadoTitle">NPV sensitivity</h3>
+  <p id="tornadoBaseline"></p>
+  <div id="tornadoChart" class="chart" aria-label="Tornado chart of project NPV sensitivity"></div>
+  <small id="tornadoPrNote"></small>
+  <details><summary>NPV by case</summary>
+    <table class="finance-table"><thead><tr><th scope="col">Assumption</th><th scope="col">Lower input / P90<br>₹ crore</th><th scope="col">Higher input / P50<br>₹ crore</th></tr></thead><tbody id="sensitivityRows"></tbody></table>
+  </details>
+</article>
+<article class="panel" aria-labelledby="budgetTitle">
+  <h3 id="budgetTitle">Budget optimiser</h3>
+  <form id="budgetForm">
+    <div class="budget-controls">
+      <label>Upfront budget ceiling (₹ crore)<input id="budgetCeiling" type="number" min="0" max="1000000000" step="any" value="5" required></label>
+      <button id="budgetSubmit" type="submit" disabled>Find maximum MW</button>
+    </div>
+    <small>Uses the assessed capex assumptions and sizes in 1 kW steps. Land and grid evacuation are fixed project costs.</small>
+  </form>
+  <p id="budgetResult" role="status"></p>
+</article>
+<article class="panel" aria-labelledby="weatherTitle">
+  <div class="cardhead"><h3 id="weatherTitle">Current site weather</h3><button id="weatherRefresh" type="button" disabled>Refresh</button></div>
+  <p id="weatherStatus" role="status">Loading weather for the assessed site…</p>
+  <div id="weatherDetails" hidden>
+    <dl class="live-metrics">
+      <div><dt>Temperature</dt><dd id="weatherTemperature"></dd></div>
+      <div><dt>Cloud cover</dt><dd id="weatherCloud"></dd></div>
+      <div><dt>Wind</dt><dd id="weatherWind"></dd></div>
+      <div><dt>Current sunlight</dt><dd id="weatherSun"></dd></div>
+    </dl>
+    <dl class="live-metrics daily-output">
+      <div><dt>Today's net generation forecast</dt><dd id="weatherForecast"></dd></div>
+      <div><dt>Typical day this month</dt><dd id="weatherTypical"></dd></div>
+    </dl>
+    <p id="weatherChange"></p>
+    <small>Daily estimate uses forecast sunlight, site assumptions, and first-year availability, curtailment and degradation. Weather source <a href="https://open-meteo.com/en/docs">Open-Meteo</a>.</small>
+  </div>
+</article>
+<article class="panel" aria-labelledby="newsTitle">
+  <div class="cardhead"><h3 id="newsTitle">Solar news</h3><button id="newsSummarize" type="button" disabled>Summarize with Gemini</button></div>
+  <p id="newsStatus" role="status">Loading headlines?</p>
+  <p id="newsSummary" aria-live="polite" hidden></p>
+  <ol id="newsHeadlines"></ol>
+  <small>Headlines from <a href="https://www.pv-magazine-india.com/">pv magazine India</a>.</small>
+</article>
+<article class="panel"><h3>Study revision review</h3><p>Enter confirmed project allocations from the original and revised studies. Values are in ₹ crore.</p><div class="pair"><label>Approved grid-cost limit<input id="limit" type="number" min="0" step="any"></label><label>Revised project allocation<input id="revised" type="number" min="0" step="any"></label></div><details><summary>Import two study CSVs</summary><p>Use one row per project and a common cost basis. <a href="/study-template.csv" download>Download template ↓</a></p><label>Project ID<input id="projectId"></label><label>Original CSV<input type="file" id="oldFile" accept=".csv"></label><label>Revised CSV<input type="file" id="newFile" accept=".csv"></label><button id="importStudy">Match allocations</button><p id="importState" role="status"></p></details><label>Memo and study excerpts<textarea id="memo" placeholder="Paste the memo condition and dated source passages here. Include the project ID, study version and page or cell."></textarea></label><label class="check"><input type="checkbox" id="matched">I verified the project, allocation scope, units and versions.</label><button id="compare">Review impact</button><p id="impact" role="status"></p></article>
+<article class="panel" id="assistant"><h3>Ask the atlas</h3><p>Ask about your selected site, its financial assumptions, or the study excerpts above.</p><form id="qa"><label for="question">Your question</label><div class="askrow"><input id="question" required maxlength="1600" placeholder="What drives this site’s payback?"><button class="primary">Ask →</button></div></form><div id="answer" aria-live="polite"></div></article></div></div></section>
+<section id="methods" hidden>
+  <div class="eyebrow"><b></b> Data &amp; modelling</div><h1>Methodology</h1>
+  <article class="panel prose">
+    <h3>Weather archive</h3>
+    <p>The archive covers 25 complete years from 2001 through 2025 across 67–98° E and 6–38° N. This keeps the solar record within NASA POWER’s CERES era. Monthly global and diffuse horizontal irradiation are available from 1984 and 2 m air temperature from 1981. Solar and temperature grid cells are selected independently.</p>
+    <p><a href="/data/ALLSKY_SFC_SW_DWN.csv" download>Global irradiation CSV ↓</a> · <a href="/data/ALLSKY_SFC_SW_DIFF.csv" download>Diffuse irradiation CSV ↓</a> · <a href="/data/T2M.csv" download>Temperature CSV ↓</a> · <a href="https://power.larc.nasa.gov/docs/services/api/temporal/monthly/">NASA POWER coverage ↗</a></p>
+    <h3>Fixed-tilt generation</h3>
+    <p>The model projects beam irradiation onto a south-facing array and adds isotropic sky diffuse and ground-reflected irradiation. Tilt defaults to site latitude. The temperature adjustment uses a silicon coefficient of −0.35% per °C relative to 25 °C and estimates cell heating from daylight irradiance. The entered performance ratio covers other losses.</p>
+    <h3>Weather-only P50 and P90</h3>
+    <p>Annual generation is recalculated for all 25 weather years. P50 is the median and P90 is the 10th percentile of those annual yields. The NPV scenarios hold tariff and costs fixed. Equipment, outages, curtailment and site-specific design can add uncertainty beyond the weather record.</p>
+    <h3>Weather validation</h3>
+    <p>Rolling-origin tests predict 2011–2025 using earlier years only and compare Ridge with each site’s historical monthly mean. Spatial tests hold out 4° blocks with a 1° buffer and compare gradient boosting with inverse-distance climatology. The spatial model uses coordinates, season, temperature, elevation, cloud cover and aerosol optical depth. Skill is 1 − model MAE / baseline MAE. Site assessments use archived weather and the physical yield model.</p>
+    <p id="metric"></p><p id="spatialMetric"></p>
+    <h3>Measured plant comparison</h3>
+    <p>A multiplier fitted to three earlier years of gross generation at SJVN’s Charanka plant was tested on two later years. The simulation uses the park location, reported capacity and assumed latitude tilt.</p>
+    <p id="plantMetric"></p>
+    <p><a href="/data/validation.csv" download>Validation results CSV ↓</a> · <a href="https://sjvn.nic.in/sites/default/files/2025-10/1983880540_PageDocument_SJVNAnnualReport2024-25Final.pdf#page=29">SJVN generation report ↗</a></p>
+    <h3>Investment assumptions</h3>
+    <p>The cash-flow model uses constant real rupees. Modules, inverters, balance of system and EPC scale with capacity. Land and grid evacuation are fixed project costs. Inverter replacement defaults to operating year 11. The effective income tax uses straight-line depreciation and a zero tax floor. Loan interest is capitalised during construction, followed by level annual debt service. The model omits tax-loss carryforwards and subsidies.</p>
+    <p>The editable degradation example uses 1% in the first operating year and 0.4 percentage points per subsequent year, based on the <a href="https://static.longi.com/Limited_Warranty_for_LON_Gi_PV_Modules_HE_Bifacial_Series_of_Dual_Glass_V05_UBG_20240914_pdf_06107f9873.pdf#page=3">LONGi Hi-MO 7 performance warranty</a>. Enter project-specific values for other modules.</p>
+    <h3>Evidence and access</h3>
+    <p>Questions retrieve relevant passages from the selected assessment, methods and study excerpts. Private scenarios are stored only when a signed-in user saves. Project allocations and memo thresholds require analyst confirmation.</p>
+  </article>
+</section>
+<section id="auth" hidden><article class="authcard"><div class="eyebrow"><b></b> Your workspace</div><h1 id="authTitle">Sign in</h1><p id="authIntro">Save and revisit your solar assessments.</p><div id="signedOut"><button id="google" class="wide">Continue with Google</button><small id="googleState"></small><div class="rule"></div><form id="passwordform"><label>Email address<input id="accountEmail" type="email" autocomplete="email" required></label><label>Password<input id="accountPass" type="password" minlength="6" autocomplete="current-password" required></label><div class="pair"><button class="primary" value="signin">Sign in</button><button value="signup">Create account</button></div></form><details><summary>Use an email link</summary><form id="emailform"><label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><button class="primary wide">Email me a sign-in link</button></form></details></div><div id="signedIn" hidden><button id="logout">Sign out</button><h3>Saved assessments</h3><div id="saved"></div></div><p id="authMsg" role="status"></p></article></section>
+<div id="error" role="alert"></div></main><footer><a class="brand" href="/">☀ Surya Atlas</a><span>India · NASA POWER · 2001–2025</span><a href="/methods">Data & methods ↗</a></footer></body></html>
