@@ -118,6 +118,15 @@ def main():
             mask = row['completion_mask']
             if len(mask) > config.max_length or not any(mask) or mask[0] or not mask[-1]:
                 raise ValueError('Incomplete assistant target or invalid loss mask')
+    from transformers import TrainerCallback
+
+    class RecoveryCheckpoint(TrainerCallback):
+        def on_step_end(self, args, state, control, **kwargs):
+            if state.global_step % 10 == 0 and state.global_step < state.max_steps:
+                control.should_save = True
+            return control
+
+    trainer.add_callback(RecoveryCheckpoint())
     trainer.train(resume_from_checkpoint=args.resume)
     if trainer.state.best_model_checkpoint is None:
         raise RuntimeError('No validation checkpoint selected')
