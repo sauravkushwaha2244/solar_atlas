@@ -1,6 +1,38 @@
 # Surya Atlas
 
-Surya Atlas helps you screen potential solar sites across India. Estimate annual electricity generation, compare financial scenarios, and review the evidence behind a study. The bundled NASA POWER dataset covers 2001–2025, so you can run a historical assessment without a weather API key or an AI model.
+Screen solar sites across India using P50/P90 electricity yield, NPV, IRR, LCOE and cited answers about project studies.
+
+[Watch the two-minute demo](https://raw.githubusercontent.com/sauravkushwaha2244/solar_atlas/main/docs/demo.mp4) · [Case study](docs/case-study.md) · [![CI](https://github.com/sauravkushwaha2244/solar_atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/sauravkushwaha2244/solar_atlas/actions/workflows/ci.yml)
+
+| Choose a site | Review cash flows |
+| --- | --- |
+| ![Map and weather scenarios](docs/map.png) | ![Project finance](docs/finance.png) |
+| **Rank NPV sensitivities** | **Estimate probability of loss** |
+| ![Tornado chart](docs/tornado.png) | ![NPV distribution](docs/risk.png) |
+
+## Results
+
+| Check | Observed result | Reproduce |
+| --- | --- | --- |
+| Charanka gross generation, two held-out years | 494.3 MWh mean absolute error. Fitted correction increased it to 1,436.4 MWh. | [Measured validation](solar-atlas/data/validation.json) |
+| 12 cities versus PVGIS | +0.90% mean signed difference, 5.47% MAPE | [City table](#comparison-with-pvgis) |
+| Rank-16 Qwen3 adapter | 30/30 app guard checks, 377/393 original test answers matched exactly | [Saved outputs](solar-atlas/evaluation/) |
+| Separately composed questions | 39/50 accepted by AI review despite 50/50 guard passes | [All 11 failures](solar-atlas/evaluation/README.md) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[NASA POWER 2001–2025] --> B[engine.py • P50 and P90]
+  B --> C[finance.py • NPV, IRR, LCOE and DSCR]
+  C --> D[Web workspace]
+  C --> F[TF-IDF retrieval]
+  E[Study excerpts] --> F
+  F -->|Default cited excerpts| D
+  F -->|Optional| G[Qwen3-4B + LoRA]
+  G --> H[Number and citation checks]
+  H -->|Accepted answer or source fallback| D
+```
 
 ## Quick start
 
@@ -29,17 +61,41 @@ python server.py
 
 Open [localhost on port 3000](http://localhost:3000). If your system uses `python3`, use it to create the virtual environment.
 
-## Explore a site
+Choose **Workspace → Pune**. Compare the median and downside values. Add the current case, change the sale tariff from ₹3.20 to ₹3.80, calculate again and add the new case. Up to four cases stay in this browser tab. Choose **Print / Save PDF** to export. Current weather and news require internet access. Historical calculations and cited retrieval run without an account, API key or GPU.
 
-Choose a location and enter your project assumptions. Compare the annual generation estimates before changing costs or tariffs.
+## Limitations
 
-| Estimate | How to interpret it |
-| --- | --- |
-| P50 | Median annual generation across the 25 historical weather years |
-| P90 | 10th percentile of annual generation, useful for exploring lower-yield years |
-| Net present value | Financial result for each yield scenario using the same cost and tariff assumptions |
+- The P90 is the 10th percentile of 25 replayed weather years at fixed costs. Nearby plots can share a grid cell. Confirm shading, land rights, plant design and grid access independently.
+- The probability of a negative NPV assumes independent shocks around the current inputs. It excludes weather variation and cannot predict a project's actual default probability.
+- Charanka is the only measured plant check. The PVGIS comparison uses another model. The fitted Charanka adjustment performed worse and is excluded.
+- The original 3,915 examples contain 135 distinct question strings. Training wording recurs in 385/393 test rows. The 50 additional questions and their review were AI-authored. No human accuracy claim is made.
 
-P50 and P90 reflect historical weather variation. Monthly data and coarse grid spacing limit accuracy at individual sites. See the [application guide](solar-atlas/README.md) for model assumptions, validation, live forecasts, and deployment guidance.
+## Comparison with PVGIS
+
+Mean annual specific yield in kWh/kWp for 2005–2023, using the reported south-facing fixed slope at each site. Atlas uses a 1 MW array and PVGIS uses 1 kWp. MWh/MW and kWh/kWp are numerically equivalent. The comparison uses mean annual yield on both sides rather than the dashboard median.
+
+| City | Atlas mean | PVGIS mean | Difference |
+| --- | ---: | ---: | ---: |
+| Jaisalmer | 1786.7 | 1767.0 | +1.12% |
+| Pune | 1561.7 | 1507.0 | +3.63% |
+| Chennai | 1534.2 | 1493.9 | +2.70% |
+| Guwahati | 1412.6 | 1323.8 | +6.71% |
+| Shimla | 1523.8 | 1616.1 | -5.71% |
+| Leh | 1749.0 | 2025.1 | -13.63% |
+| Mumbai | 1594.1 | 1518.8 | +4.96% |
+| Bengaluru | 1632.2 | 1515.4 | +7.71% |
+| Delhi | 1508.1 | 1620.2 | -6.92% |
+| Kolkata | 1396.4 | 1412.4 | -1.13% |
+| Hyderabad | 1596.4 | 1502.0 | +6.28% |
+| Bhopal | 1610.4 | 1531.6 | +5.15% |
+
+The [European Commission PVGIS PVcalc service](https://re.jrc.ec.europa.eu/api/v5_3/PVcalc) used ERA5, free-standing crystalline silicon, no horizon shading and 14% system loss. Atlas used the same years, returned tilt, PR 86%, no initial degradation or curtailment, and a separate cell-temperature adjustment. The two loss definitions, irradiance sources and thermal models differ. Percentage differences are 100 × (Atlas / PVGIS − 1). Bias averages signed differences and MAPE averages their magnitudes. From `solar-atlas`, run `python compare_pvgis.py` with the [saved responses](solar-atlas/evaluation/pvgis/) or add `--refresh` to fetch them again.
+
+## Run and verify the service
+
+From the repository root run `docker build -t surya-atlas .` and `docker run --rm -p 127.0.0.1:3000:3000 surya-atlas`. Check `GET /health` for HTTP 200 and `ok`. The standalone server uses loopback and PORT 3000 by default. Docker and the [Render blueprint](render.yaml) set HOST to 0.0.0.0. Keep SOLAR_LLM_URL unset on public hosts. Supply optional secrets through the host environment. Only the Supabase publishable key belongs in the client.
+
+Requests under /api/ are limited to 60 per minute per direct peer per process. The app ignores spoofable forwarded addresses. Configure per-client limits at a trusted proxy when sharing an origin. JSON logs omit query strings and bodies. From `solar-atlas`, install pytest and run `python -m pytest -q` and `python -m compileall -q .`.
 
 ## Evidence review and optional training
 
@@ -55,3 +111,9 @@ The training notebooks are independent of the local app setup.
 | [Kaggle QLoRA](Surya-Atlas-Kaggle-T4x2.ipynb) | Two T4 GPUs |
 
 To regenerate the Kaggle notebook from the Colab notebook, run `python build_kaggle.py` from the repository root. This overwrites the Kaggle notebook, so save any independent edits first.
+
+See the [model card](docs/model-card.md), [dataset card](docs/dataset-card.md), [experiments](experiments.md), [technical guide](solar-atlas/README.md) and [résumé bullets](docs/resume.md).
+
+## Sources and credits
+
+The NASA Langley Research Center POWER Project, funded by NASA's Earth Science Division, supplied [monthly regional data](https://power.larc.nasa.gov/docs/services/api/temporal/monthly/) for 2001–2025. The archived CSV files omit the original API version and retrieval date. [Open-Meteo](https://open-meteo.com/) provides weather and elevation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with [API usage terms](https://open-meteo.com/en/terms). Site forecasts and slope estimates transform those data. Maps credit [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Natural Earth and GeoNames. See the technical guide for imagery, fonts, libraries and SJVN reports. The [Qwen license](solar-atlas/LICENSE-Qwen3) applies to the base model.

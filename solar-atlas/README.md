@@ -75,10 +75,10 @@ llama-server -m models/qwen3-4b-Q4_K_M.gguf \
 In a second terminal run
 
 ```sh
-SOLAR_MODEL=surya-evidence python3 server.py
+SOLAR_LLM_URL=http://127.0.0.1:8091/v1/chat/completions SOLAR_MODEL=surya-evidence python3 server.py
 ```
 
-The standalone web server binds to all interfaces. Use the Python launcher for a loopback-only app. The older `start-model.sh` downloads a different merged model. Do not apply this adapter to that model.
+The standalone web server defaults to loopback. Set HOST=0.0.0.0 only when exposing it intentionally. Set SOLAR_LLM_URL=http://127.0.0.1:8091/v1/chat/completions to enable generation for a separately launched server. The older `start-model.sh` downloads a different merged model. Do not apply this adapter to that model.
 
 To rebuild the adapter, use a Python environment with llama.cpp conversion dependencies. Set the paths to your llama.cpp checkout, original Hugging Face base directory and PEFT adapter directory.
 
@@ -90,9 +90,10 @@ For separate terminals, `start-model.ps1` automatically selects this pair when t
     .\start-model.ps1 -Model "$env:LOCALAPPDATA\surya-atlas-model\surya-4b-Q4_K_M.gguf"
 
     $env:SOLAR_MODEL = 'surya-4b'
+    $env:SOLAR_LLM_URL = 'http://127.0.0.1:8091/v1/chat/completions'
     python server.py
 
-The launcher uses the CUDA runtime bundled with Ollama on this machine. Use -Server for another CUDA llama-server executable or -Model for a different GGUF. For limited VRAM try -GpuLayers 24 or -Context 2048. The default endpoint is http://127.0.0.1:8091/v1/chat/completions. Set SOLAR_LLM_URL to change it.
+The launcher uses the CUDA runtime bundled with Ollama on this machine. Use -Server for another CUDA llama-server executable or -Model for a different GGUF. For limited VRAM try -GpuLayers 24 or -Context 2048. The local inference server listens on port 8091. The standalone app makes no model requests unless SOLAR_LLM_URL is set.
 
 On Linux, run `bash start-model.sh` to download the [pinned Surya 4B release](https://huggingface.co/maddyy2222/qwen-solar-app/tree/a3a130f3f33a4cc27a70a596ef1d840eceb9b363). The CPU launcher verifies its SHA-256 and caches it under `$XDG_CACHE_HOME/surya-atlas-model` or `~/.cache/surya-atlas-model`. It skips the old 0.5B baseline when found at `model.gguf`. Other manually installed files at that path take precedence as trusted local models. Set `SOLAR_GGUF_URL` and `SOLAR_GGUF_SHA256` to select a different verified release.
 
@@ -140,4 +141,4 @@ A separate sample of 30 original 2025 weather prompts used seed 42 and excluded 
 
 From this directory run `python make_training_data.py --scenarios 300 --out train_data`. The script uses synthetic financial assumptions, distinct rounded city coordinates and the server's own retrieval code. It excludes the normalized questions from evaluate_model.py and deduplicates prompts across splits. Sites can share NASA grid cells. The same documentation facts and question wording can occur across splits. The default seed produced 3,124 training, 398 validation and 393 test examples. Of the 3,915 targets, 255 are cited refusals. The numeric guard alone cannot establish factual correctness.
 
-On a CUDA runtime with the training dependencies installed, run `python train_evidence.py`. The Colab notebook includes the dependencies and an embedded snapshot of the three splits, guard and benchmark prompts. The trainer uses rank 16, two epochs and completion-only masks. It saves the adapter with the lowest validation loss under surya-evidence/best-adapter. Use `--resume` with an existing checkpoint directory after interruption. The scores file compares the same NF4 model with the adapter disabled and enabled on both held-out sets. Run evaluate_model.py separately against each deployed GGUF to measure application latency and fallback behavior after quantization.
+On a CUDA runtime with the training dependencies installed, run `python train_evidence.py`. The Colab notebook includes the dependencies and an embedded snapshot of the three splits, guard and benchmark prompts. The updated trainer uses rank 16, one epoch and completion-only masks. Run `python augment.py` to reproduce the 220 extra training rows in supplement.jsonl. The original checkpoint 781 used two epochs without this supplement. It saves the adapter with the lowest validation loss under surya-evidence-v2/best-adapter. Use `--resume` with an existing checkpoint directory after interruption. The scores file compares the same NF4 model with the adapter disabled and enabled on both held-out sets. Run evaluate_model.py separately against each deployed GGUF to measure application latency and fallback behavior after quantization.

@@ -69,7 +69,7 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument('--data', type=Path, default=Path('train_data'))
-    parser.add_argument('--output', type=Path, default=Path('surya-evidence'))
+    parser.add_argument('--output', type=Path, default=Path('surya-evidence-v2'))
     parser.add_argument('--base', default='Qwen/Qwen3-4B-Instruct-2507')
     parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
@@ -88,7 +88,7 @@ def main():
 
     def training_rows(split):
         # Only the final assistant turn is a completion. TRL masks the entire prompt.
-        return Dataset.from_list([encode_chat(tokenizer, m) for m in read(split)])
+        return Dataset.from_list([encode_chat(tokenizer, m) for m in (read(split) + (read('supplement') if split == 'train' else []))])
 
     train, val = training_rows('train'), training_rows('val')
     bf16 = torch.cuda.is_bf16_supported()
@@ -104,7 +104,7 @@ def main():
     config = SFTConfig(
         output_dir=str(args.output / 'checkpoints'), max_length=768,
         dataset_kwargs={'skip_prepare_dataset': True}, completion_only_loss=True,
-        num_train_epochs=2, learning_rate=1e-4,
+        num_train_epochs=1, learning_rate=1e-4,
         per_device_train_batch_size=1, per_device_eval_batch_size=1, gradient_accumulation_steps=8,
         gradient_checkpointing=True, gradient_checkpointing_kwargs={'use_reentrant': False},
         bf16=bf16, fp16=not bf16, optim='adamw_8bit', logging_steps=10,

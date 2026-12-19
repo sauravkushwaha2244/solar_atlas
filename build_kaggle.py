@@ -4,7 +4,7 @@ n=json.loads(Path('Surya-Evidence-QLoRA.ipynb').read_text(encoding='utf8'))
 n['metadata']={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'},'language_info':{'name':'python'},'accelerator':'GPU'}
 c=n['cells']
 s=[''.join(x['source']) for x in c]
-s[0]='# Surya Atlas | Kaggle T4 x2\nUse a private notebook with Internet enabled and GPU T4 x2. Run all cells. A single GPU is also supported. Two epochs of rank-16 QLoRA, eight examples per optimizer step, validation and checkpointing every 50 steps and at the end. Checkpoints are local to the working directory. Download surya-evidence-results.zip from Output after evaluation.'
+s[0]='# Surya Atlas | Kaggle T4 x2\nUse a private notebook with Internet enabled and GPU T4 x2. Run all cells. A single GPU is also supported. One epoch of rank-16 QLoRA, eight examples per optimizer step, validation and checkpointing every 50 steps and at the end. Checkpoints are local to the working directory. Download surya-evidence-results.zip from Output after evaluation.'
 s[1]=s[1].replace('%pip -q install', "%pip -q install 'torch>=2.6' ")
 s[2]=s[2].replace('print(torch.cuda.get_device_name(0))','print([torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])')
 s[3]=s[3].replace('    set_seed(42)', '''    rank = int(os.environ.get('LOCAL_RANK', '0'))
@@ -28,7 +28,7 @@ s[3]=s[3].replace('    set_seed(42)', '''    rank = int(os.environ.get('LOCAL_RA
 s[4]='''import subprocess, sys, os
 workers = min(2, torch.cuda.device_count())
 cmd = [sys.executable, '-m', 'torch.distributed.run', '--standalone', f'--nproc_per_node={workers}', 'train.py']
-if any(Path('surya-evidence/checkpoints').glob('checkpoint-*/trainer_state.json')):
+if any(Path('surya-evidence-v2/checkpoints').glob('checkpoint-*/trainer_state.json')):
     cmd.append('--resume')
 subprocess.run(cmd, check=True, env=dict(os.environ, TOKENIZERS_PARALLELISM='false', USE_TF='0', USE_FLAX='0', NCCL_P2P_DISABLE='1', NCCL_IB_DISABLE='1', PYTHONUNBUFFERED='1'))'''
 s[5]=s[5].split('\n',1)[1].split('files.download')[0]+"print(Path('surya-evidence-results.zip').resolve())"
