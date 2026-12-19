@@ -1,0 +1,15 @@
+#bars{height:150px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #bbc9bf;margin-top:18px}
+#bars div{flex:1;border-radius:4px 4px 0 0}
+.scrollTable{overflow-x:auto;margin-bottom:15px}
+#caseTable td{white-space:nowrap}
+#shock button,#headline{margin:12px 0}
+#headline{max-width:100%;text-overflow:ellipsis}
+@media print{
+ @page{margin:14mm}
+ header,footer,button,.site-sidebar,#error,.leaflet-control-container,article:has(#newsTitle),article:has(#qa),article:has(#weatherRefresh),article:has(#budgetTitle){display:none!important}
+ body,main,#app,.workgrid,.workgrid>div,.panel,.scrollTable{display:block!important;width:100%!important;overflow:visible!important;max-width:none!important;box-shadow:none!important;background:white!important}
+ .panel,.stats,table{break-inside:avoid}
+ #caseTable{font-size:9pt}
+ canvas{max-width:100%!important}
+ #bars{print-color-adjust:exact}
+}

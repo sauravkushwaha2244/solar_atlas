@@ -1,6 +1,15 @@
 /*
 !/.gitignore
 !/README.md
+!/.github/
+!/Dockerfile
+!/.dockerignore
+!/render.yaml
+!/docs/
+!/LICENSE
+!/experiments.md
+**/private-review/
+**/surya-evidence-v2/
 !/solar-atlas/
 !/build_kaggle.py
 !/Surya-Atlas-Kaggle-T4x2.ipynb

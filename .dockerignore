@@ -1,0 +1,13 @@
+.git
+**/.env*
+**/__pycache__
+**/.venv
+**/models
+**/*.gguf
+**/*.safetensors
+**/train_data
+**/evaluation
+**/private-review
+**/.surya-fallbacks
+**/surya-evidence-v2
+docs

@@ -189,6 +189,7 @@ async function updateWeather(){
  }
 }
 function showHeadlines(articles){
+ document.dispatchEvent(new CustomEvent('headlines',{detail:articles}));
  $('newsHeadlines').replaceChildren(...articles.map(article=>{
   const entry=document.createElement('li');
   const link=text('a',article.title);
@@ -352,7 +353,7 @@ if(route==='app'){
  }).catch(()=>msg('error','Place search is unavailable. Select the site by coordinates.'))
 }
 if(route==='app'){
- const controls=[$('save'),$('compare'),$('terrain'),$('qa').querySelector('button'),$('budgetSubmit')];
+ const controls=[$('pin'),$('printCase'),$('runRisk'),$('save'),$('compare'),$('terrain'),$('qa').querySelector('button'),$('budgetSubmit')];
  function syncInputs(){const values=readForm();const dirty=Object.keys(values).some(k=>values[k]!==scenario[k]);controls.forEach(el=>el.disabled=dirty);
  if(dirty)msg('saveMsg','Calculate the edited inputs to update this assessment.')}
  $('siteform').addEventListener('input',syncInputs);

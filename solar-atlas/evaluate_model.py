@@ -64,4 +64,5 @@ def evaluate():
 
 
 if __name__ == '__main__':
+    os.environ.setdefault('SOLAR_LLM_URL', 'http://127.0.0.1:8091/v1/chat/completions')
     evaluate()

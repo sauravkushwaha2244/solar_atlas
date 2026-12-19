@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Surya Atlas · India solar intelligence</title><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><script defer src="/charts.js"></script><script defer src="/leaflet.js"></script><script defer src="/supabase.js"></script><script defer src="/ui.js"></script></head><body><header><a class="brand" href="/"><i>☀</i> Surya Atlas</a><nav><a href="/">Overview</a><a href="/app">Workspace</a><a href="/methods">Methodology</a></nav><a class="login" id="userlink" href="/login">Sign in ↗</a></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Surya Atlas · India solar intelligence</title><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><script defer src="/charts.js"></script><script defer src="/leaflet.js"></script><script defer src="/supabase.js"></script><script defer src="/ui.js"></script><script defer src="/tools.js"></script><link rel="stylesheet" href="/tools.css"></head><body><header><a class="brand" href="/"><i>☀</i> Surya Atlas</a><nav><a href="/">Overview</a><a href="/app">Workspace</a><a href="/methods">Methodology</a></nav><a class="login" id="userlink" href="/login">Sign in ↗</a></header>
 <main><section id="home" hidden><div class="hero"><img src="/field.jpg" alt="Solar panels across a sunny landscape"><div class="shade"></div><div class="herocopy"><div class="eyebrow light"><b></b> India solar intelligence</div><h1>Explore India’s<br>solar potential.</h1><p>Explore 25 years of solar weather and model the investment behind a solar plant anywhere in India.</p><a class="primary" href="/app">Explore the atlas <span>↗</span></a></div><div class="credit">Photography · Unsplash</div></div>
 <div class="sectionhead"><div><div class="eyebrow"><b></b> Resource explorer</div><h2>Solar outlook</h2></div><label class="citylabel">Reference site <select id="homeCity"></select></label></div>
 <div class="outlook"><article class="plotcard"><div class="cardhead"><div><h3>Monthly irradiation</h3><small>Average daily sunlight · kWh/m²/day</small></div><span class="tag">2001–2025</span></div><div id="homeChart" class="chart"></div></article><article class="summary"><div class="eyebrow">Selected site</div><h3 id="homeName">Loading…</h3><div class="rule"></div><small>P50 annual generation</small><div class="big" id="homeEnergy">—</div><small>at 1 MW DC · 78% performance ratio</small><a href="/app" id="homeOpen">Assess this site <span>→</span></a></article></div></section>
@@ -38,6 +38,17 @@
     <table class="finance-table"><thead><tr><th scope="col">Assumption</th><th scope="col">Lower input / P90<br>₹ crore</th><th scope="col">Higher input / P50<br>₹ crore</th></tr></thead><tbody id="sensitivityRows"></tbody></table>
   </details>
 </article>
+<article class="panel" id="riskPanel">
+ <div class="cardhead"><h3>NPV risk</h3><button id="runRisk" disabled>Run 2,000 trials</button></div>
+ <p id="riskStatus" role="status">Test how uncertainty in your assumptions affects P50 project NPV.</p>
+ <div id="distribution" hidden><div id="bars"></div><div class="cardhead" id="axis"></div></div>
+ <small>Independent normal shocks to tariff (8%), grid cost (15%), O&amp;M (10%) and PR (3%), clipped to input limits. Seed 1. Illustrative assumptions, with weather held at P50. Loss means NPV below zero.</small>
+</article>
+<article class="panel" id="cases"><div class="cardhead"><h3>Compare scenarios</h3><button id="pin" disabled>Add current</button></div>
+ <p id="pinStatus">Keep up to four calculated scenarios in this tab. No sign-in required.</p>
+ <div class="scrollTable"><table id="caseTable" class="finance-table"></table></div>
+ <button id="printCase" disabled>Print / Save PDF</button>
+</article>
 <article class="panel" aria-labelledby="budgetTitle">
   <h3 id="budgetTitle">Budget optimiser</h3>
   <form id="budgetForm">
@@ -72,6 +83,11 @@
   <p id="newsStatus" role="status">Loading headlines?</p>
   <p id="newsSummary" aria-live="polite" hidden></p>
   <ol id="newsHeadlines"></ol>
+ <h4>Test a headline</h4><small>Region and assumption suggestions use headline keywords. Choose your own change before applying it to the calculated case.</small>
+ <label>Headline<select id="headline"><option value="">Choose a headline</option></select></label>
+ <form id="shock"><div class="pair"><label>Assumption<select id="factor"><option value="price">Tariff (₹/kWh)</option><option value="delay">Delay (years)</option><option value="connection">Grid cost (₹ crore)</option><option value="rate">Discount rate (points)</option></select></label>
+ <label>Signed change<input type="number" required step="any" id="change"></label></div>
+ <button id="applyShock" disabled>Confirm and calculate impact</button></form><p id="shockResult" role="status"></p>
   <small>Headlines from <a href="https://www.pv-magazine-india.com/">pv magazine India</a>.</small>
 </article>
 <article class="panel"><h3>Study revision review</h3><p>Enter confirmed project allocations from the original and revised studies. Values are in ₹ crore.</p><div class="pair"><label>Approved grid-cost limit<input id="limit" type="number" min="0" step="any"></label><label>Revised project allocation<input id="revised" type="number" min="0" step="any"></label></div><details><summary>Import two study CSVs</summary><p>Use one row per project and a common cost basis. <a href="/study-template.csv" download>Download template ↓</a></p><label>Project ID<input id="projectId"></label><label>Original CSV<input type="file" id="oldFile" accept=".csv"></label><label>Revised CSV<input type="file" id="newFile" accept=".csv"></label><button id="importStudy">Match allocations</button><p id="importState" role="status"></p></details><label>Memo and study excerpts<textarea id="memo" placeholder="Paste the memo condition and dated source passages here. Include the project ID, study version and page or cell."></textarea></label><label class="check"><input type="checkbox" id="matched">I verified the project, allocation scope, units and versions.</label><button id="compare">Review impact</button><p id="impact" role="status"></p></article>

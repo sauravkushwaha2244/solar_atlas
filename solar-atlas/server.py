@@ -1,6 +1,9 @@
 import csv, gzip, json, os, re, mimetypes, zipfile, io
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from time import monotonic
+from collections import deque, OrderedDict
+from threading import Lock, BoundedSemaphore
+from risk import monte_carlo
 from urllib.error import HTTPError
 from urllib.parse import urlsplit,parse_qs
 from urllib.request import Request,urlopen
@@ -160,7 +163,7 @@ def reply(q, v, memo, *, diagnostics=None):
             return dict(answer='\n'.join(d[2]+f' [{i+1}]' for i,d in enumerate(records)),sources=[dict(title=d[0],url=d[1],passage=d[2]) for d in records])
     if not evidence:return dict(answer='I could not find supporting evidence. Try a site, weather, cost or investment question, or add a study excerpt.',sources=[])
     answer='\n\n'.join(d[2]+f' [{j+1}]' for j,d in enumerate(evidence[:2]))
-    endpoint=os.getenv('SOLAR_LLM_URL','http://127.0.0.1:8091/v1/chat/completions')
+    endpoint=os.getenv('SOLAR_LLM_URL','')
     status = 'disabled'
     candidate = ''
     if endpoint:
@@ -194,7 +197,43 @@ def reply(q, v, memo, *, diagnostics=None):
             title = 'Weather archive'
         record_fallback(title)
     return dict(answer=answer,sources=[dict(title=d[0],url=d[1],passage=d[2]) for d in evidence])
+hits = OrderedDict()
+hits_lock = Lock()
+risk_slot = BoundedSemaphore(1)
+
+
+def limited(ip, limit=60, window=60):
+    with hits_lock:
+        now = monotonic()
+        queue = hits.setdefault(ip, deque())
+        hits.move_to_end(ip)
+        if len(hits) > 10000:
+            hits.popitem(last=False)
+        while queue and queue[0] <= now - window:
+            queue.popleft()
+        if len(queue) >= limit:
+            return True
+        queue.append(now)
+        return False
+
+
 class Web(BaseHTTPRequestHandler):
+    def handle_one_request(self):
+        self.started = monotonic()
+        super().handle_one_request()
+
+    def log_request(self, code='-', size='-'):
+        route = getattr(self, 'path', '').partition('?')[0].partition('#')[0]
+        print(json.dumps(dict(path=route, status=code,
+                              latency_ms=round((monotonic()-self.started)*1000, 2))), flush=True)
+
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        if self.path.startswith('/api/') and limited(self.client_address[0]):
+            self.emit({'error':'Too many requests. Retry in a minute.'}, status=429)
+            return False
+        return True
     def emit(self,body,mime='application/json',status=200,filename=None):
         if not isinstance(body,bytes):body=json.dumps(body,allow_nan=False).encode()
         self.send_response(status);
@@ -222,6 +261,8 @@ class Web(BaseHTTPRequestHandler):
         if self.path.startswith('/gateway/'):return self.gateway()
         request_url=urlsplit(self.path)
         path=request_url.path
+        if path == '/health':
+            return self.emit(b'ok', 'text/plain')
         if path == '/api/weather':
             inputs = {key: values[0] for key, values in parse_qs(request_url.query).items()}
             try:
@@ -272,7 +313,7 @@ class Web(BaseHTTPRequestHandler):
             arc=io.BytesIO()
             with zipfile.ZipFile(arc,'w',zipfile.ZIP_DEFLATED) as z:
                 files=list((ROOT/'static').glob('*'))+list((ROOT/'data').glob('*'))
-                files.extend(ROOT/name for name in ('README.md','requirements.txt','schema.sql','start-model.sh','start-model.ps1','evaluate_model.py','make_training_data.py','train_evidence.py','LICENSE-Qwen3','.gitignore','download.py','server.py','engine.py','finance.py','review.py','live.py','validate.py'))
+                files.extend(ROOT/name for name in ('README.md','requirements.txt','schema.sql','start-model.sh','start-model.ps1','evaluate_model.py','make_training_data.py','train_evidence.py','LICENSE-Qwen3','.gitignore','download.py','server.py','risk.py','engine.py','finance.py','review.py','live.py','validate.py'))
                 for f in files:
                     if f.suffix.lower() != '.gguf' and f.is_file() and not f.is_symlink() and (f.name == '.gitignore' or not f.name.startswith('.')):z.write(f,'solar-atlas/'+str(f.relative_to(ROOT)))
             return self.emit(arc.getvalue(),'application/zip',filename='surya-atlas.zip')
@@ -288,6 +329,14 @@ class Web(BaseHTTPRequestHandler):
             size=int(self.headers.get('Content-Length',0))
             if not 0<size<=100000:raise ValueError('Request too large or empty')
             v=json.loads(self.rfile.read(size))
+            if not isinstance(v,dict): raise ValueError('Expected a JSON object')
+            if self.path == '/api/risk':
+                if not risk_slot.acquire(blocking=False):
+                    return self.emit({'error':'Simulation busy. Please retry.'},status=429)
+                try:
+                    return self.emit(monte_carlo(v))
+                finally:
+                    risk_slot.release()
             if self.path == '/api/news/summary':
                 if not os.getenv('GEMINI_API_KEY', '').strip():
                     return self.emit({'error': 'Set GEMINI_API_KEY on the server to enable summaries.'}, status=503)
@@ -310,4 +359,4 @@ class Web(BaseHTTPRequestHandler):
             if self.path=='/api/ask':return self.emit(reply(str(v['question'])[:1800],v['scenario'],str(v.get('memo',''))[:40000]))
             return self.emit({'error':'Unknown endpoint'},status=404)
         except (ValueError,TypeError,KeyError) as e:self.emit({'error':str(e)},status=400)
-if __name__=='__main__':ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','3000'))),Web).serve_forever()
+if __name__=='__main__':ThreadingHTTPServer((os.getenv('HOST','127.0.0.1'),int(os.getenv('PORT','3000'))),Web).serve_forever()
