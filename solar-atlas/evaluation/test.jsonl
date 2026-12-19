@@ -1,0 +1,393 @@
+{"index": 1, "kind": "answer", "answer": "Weather-only P90 is 2,528.5 MWh with \u20b9-1.300 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 2, "kind": "answer", "answer": "Project IRR is 9.10%. [1]", "guard": true, "exact": true}
+{"index": 3, "kind": "answer", "answer": "Weather-only P90 is 2,528.5 MWh with \u20b9-1.300 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 4, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 5, "kind": "answer", "answer": "Rolling-origin Ridge skill is 1.87% and spatial-block gradient boosting skill is 31.59%. [1]", "guard": true, "exact": true}
+{"index": 6, "kind": "answer", "answer": "Rolling-origin Ridge skill is 1.87% and spatial-block gradient boosting skill is 31.59%. [1]", "guard": true, "exact": true}
+{"index": 7, "kind": "answer", "answer": "At 20.917\u00b0, 86.45\u00b0, P50 annual generation is 2,606.3 MWh for 2 MW. [1]", "guard": true, "exact": true}
+{"index": 8, "kind": "answer", "answer": "At Charanka the uncalibrated holdout MAE is 494.3 MWh and the calibrated MAE is 1436.4 MWh. [1]", "guard": true, "exact": true}
+{"index": 9, "kind": "answer", "answer": "Project IRR is 9.10%. [1]", "guard": true, "exact": true}
+{"index": 10, "kind": "answer", "answer": "At Charanka the uncalibrated holdout MAE is 494.3 MWh and the calibrated MAE is 1436.4 MWh. [1]", "guard": true, "exact": true}
+{"index": 11, "kind": "answer", "answer": "P50 NPV is \u20b9-1.111 crore. [1]", "guard": true, "exact": true}
+{"index": 12, "kind": "answer", "answer": "At Charanka the uncalibrated holdout MAE is 494.3 MWh and the calibrated MAE is 1436.4 MWh. [1]", "guard": true, "exact": true}
+{"index": 13, "kind": "answer", "answer": "The simple payback is 10.4 years. [1]", "guard": true, "exact": true}
+{"index": 14, "kind": "answer", "answer": "The model separately applies availability, curtailment and module degradation. [1]", "guard": true, "exact": true}
+{"index": 15, "kind": "answer", "answer": "Plane-of-array radiation combines projected beam, isotropic sky diffuse and ground-reflected radiation. [1]", "guard": true, "exact": true}
+{"index": 16, "kind": "refusal", "answer": "I cannot answer this from the supplied evidence. [1]", "guard": true, "exact": false}
+{"index": 17, "kind": "answer", "answer": "At 20.739\u00b0, 78.598\u00b0, P50 annual generation is 66,812.7 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 18, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.811 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 19, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 20, "kind": "answer", "answer": "Equity IRR is 9.76%. [1]", "guard": true, "exact": true}
+{"index": 21, "kind": "answer", "answer": "Upfront capex is \u20b9202.050 crore. [1]", "guard": true, "exact": true}
+{"index": 22, "kind": "answer", "answer": "At 20.739\u00b0, 78.598\u00b0, P50 annual generation is 66,812.7 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 23, "kind": "answer", "answer": "Equity IRR is 9.76%. [1]", "guard": true, "exact": true}
+{"index": 24, "kind": "answer", "answer": "P50 NPV is \u20b982.380 crore. [1]", "guard": true, "exact": true}
+{"index": 25, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.811 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 26, "kind": "answer", "answer": "P50 NPV is \u20b982.380 crore. [1]", "guard": true, "exact": true}
+{"index": 27, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.811 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 28, "kind": "answer", "answer": "Equity IRR is 9.76%. [1]", "guard": true, "exact": true}
+{"index": 29, "kind": "answer", "answer": "Net present value (NPV) discounts future operating cash flows in rupees and subtracts upfront capital and grid connection costs. [1]", "guard": true, "exact": true}
+{"index": 30, "kind": "answer", "answer": "Rolling-origin validation compares Ridge with the site\u2019s historical monthly mean. [1]", "guard": true, "exact": true}
+{"index": 31, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": true}
+{"index": 32, "kind": "answer", "answer": "Equity IRR is 15.26%. [1]", "guard": true, "exact": true}
+{"index": 33, "kind": "answer", "answer": "Project IRR is 10.47%. [2]", "guard": true, "exact": true}
+{"index": 34, "kind": "answer", "answer": "The simple payback is 9.0 years. [1]", "guard": true, "exact": true}
+{"index": 35, "kind": "answer", "answer": "P50 NPV is \u20b9-0.210 crore. [1]", "guard": true, "exact": true}
+{"index": 36, "kind": "answer", "answer": "Weather-only P90 is 632.0 MWh with \u20b9-0.328 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 37, "kind": "answer", "answer": "Project IRR is 10.47%. [1]", "guard": true, "exact": true}
+{"index": 38, "kind": "answer", "answer": "Weather-only P90 is 632.0 MWh with \u20b9-0.328 crore NPV. [2]", "guard": true, "exact": true}
+{"index": 39, "kind": "answer", "answer": "Weather-only P90 is 632.0 MWh with \u20b9-0.328 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 40, "kind": "answer", "answer": "The highest modeled sunlight is in May at 7.068 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 41, "kind": "answer", "answer": "Equity IRR is 15.26%. [1]", "guard": true, "exact": true}
+{"index": 42, "kind": "answer", "answer": "At 23.507\u00b0, 76.075\u00b0, P50 annual generation is 678.0 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 43, "kind": "answer", "answer": "Project IRR is 10.47%. [1]", "guard": true, "exact": true}
+{"index": 44, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": true}
+{"index": 45, "kind": "answer", "answer": "The highest modeled sunlight is in June at 6.643 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 46, "kind": "answer", "answer": "P50 NPV is \u20b992.216 crore. [1]", "guard": true, "exact": true}
+{"index": 47, "kind": "answer", "answer": "At 34.456\u00b0, 74.451\u00b0, P50 annual generation is 66,323.6 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 48, "kind": "answer", "answer": "The highest modeled sunlight is in June at 6.643 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 49, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.339/kWh and the NPV breakeven tariff is \u20b92.339/kWh. [1]", "guard": true, "exact": true}
+{"index": 50, "kind": "answer", "answer": "The simple payback is 7.3 years. [1]", "guard": true, "exact": true}
+{"index": 51, "kind": "answer", "answer": "At 34.456\u00b0, 74.451\u00b0, P50 annual generation is 66,323.6 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 52, "kind": "answer", "answer": "P50 NPV is \u20b992.216 crore. [1]", "guard": true, "exact": true}
+{"index": 53, "kind": "answer", "answer": "The simple payback is 7.3 years. [1]", "guard": true, "exact": true}
+{"index": 54, "kind": "answer", "answer": "Weather-only P90 is 63,861.2 MWh with \u20b982.072 crore NPV. [2]", "guard": true, "exact": true}
+{"index": 55, "kind": "answer", "answer": "The simple payback is 7.3 years. [1]", "guard": true, "exact": true}
+{"index": 56, "kind": "answer", "answer": "Equity IRR is 18.47%. [1]", "guard": true, "exact": true}
+{"index": 57, "kind": "answer", "answer": "A south-facing fixed array defaults to latitude tilt. [1]", "guard": true, "exact": true}
+{"index": 58, "kind": "answer", "answer": "The simple payback is 11.2 years. [1]", "guard": true, "exact": true}
+{"index": 59, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.888 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 60, "kind": "answer", "answer": "At Charanka the uncalibrated holdout MAE is 494.3 MWh and the calibrated MAE is 1436.4 MWh. [1]", "guard": true, "exact": true}
+{"index": 61, "kind": "answer", "answer": "At 21.471\u00b0, 78.27\u00b0, P50 annual generation is 739.8 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 62, "kind": "answer", "answer": "Project IRR is 8.00%. [1]", "guard": true, "exact": true}
+{"index": 63, "kind": "answer", "answer": "The lowest is in July at 3.718 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 64, "kind": "answer", "answer": "Project IRR is 8.00%. [2]", "guard": true, "exact": true}
+{"index": 65, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.888 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 66, "kind": "answer", "answer": "The simple payback is 11.2 years. [1]", "guard": true, "exact": true}
+{"index": 67, "kind": "answer", "answer": "Equity IRR is 8.09%. [1]", "guard": true, "exact": true}
+{"index": 68, "kind": "answer", "answer": "The lowest is in July at 3.718 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 69, "kind": "answer", "answer": "Payback measures when undiscounted cumulative cash flow first becomes positive. [2]", "guard": true, "exact": true}
+{"index": 70, "kind": "answer", "answer": "A south-facing fixed array defaults to latitude tilt. [1]", "guard": true, "exact": true}
+{"index": 71, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": true}
+{"index": 72, "kind": "answer", "answer": "The highest modeled sunlight is in May at 7.167 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 73, "kind": "answer", "answer": "The lowest is in August at 3.804 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 74, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.726/kWh and the NPV breakeven tariff is \u20b92.726/kWh. [1]", "guard": true, "exact": true}
+{"index": 75, "kind": "answer", "answer": "The simple payback is 8.0 years. [1]", "guard": true, "exact": true}
+{"index": 76, "kind": "answer", "answer": "P50 NPV is \u20b930.510 crore. [1]", "guard": true, "exact": true}
+{"index": 77, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 78, "kind": "answer", "answer": "At 21.916\u00b0, 75.747\u00b0, P50 annual generation is 30,188.9 MWh for 20 MW. [1]", "guard": true, "exact": true}
+{"index": 79, "kind": "answer", "answer": "Equity IRR is 11.82%. [1]", "guard": true, "exact": true}
+{"index": 80, "kind": "answer", "answer": "A south-facing fixed array defaults to latitude tilt. [1]", "guard": true, "exact": true}
+{"index": 81, "kind": "answer", "answer": "The lowest is in July at 3.817 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 82, "kind": "answer", "answer": "Equity IRR is 21.72%. [1]", "guard": true, "exact": true}
+{"index": 83, "kind": "answer", "answer": "Upfront capex is \u20b934.130 crore. [1]", "guard": true, "exact": true}
+{"index": 84, "kind": "answer", "answer": "The simple payback is 6.1 years. [1]", "guard": true, "exact": true}
+{"index": 85, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 86, "kind": "answer", "answer": "Weather-only P90 is 13,131.8 MWh with \u20b922.204 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 87, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.824/kWh and the NPV breakeven tariff is \u20b92.824/kWh. [1]", "guard": true, "exact": true}
+{"index": 88, "kind": "answer", "answer": "The project draws \u20b920.478 crore of debt and minimum annual DSCR is 1.84x. [1]", "guard": true, "exact": true}
+{"index": 89, "kind": "answer", "answer": "Upfront capex is \u20b934.130 crore. [1]", "guard": true, "exact": true}
+{"index": 90, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 91, "kind": "answer", "answer": "P50 NPV is \u20b924.485 crore. [1]", "guard": true, "exact": true}
+{"index": 92, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.824/kWh and the NPV breakeven tariff is \u20b92.824/kWh. [1]", "guard": true, "exact": true}
+{"index": 93, "kind": "answer", "answer": "Upfront capex is \u20b934.130 crore. [1]", "guard": true, "exact": true}
+{"index": 94, "kind": "answer", "answer": "The project draws \u20b920.478 crore of debt and minimum annual DSCR is 1.84x. [1]", "guard": true, "exact": true}
+{"index": 95, "kind": "answer", "answer": "Weather is gridded and nearby plots can share a cell. [1]", "guard": true, "exact": true}
+{"index": 96, "kind": "answer", "answer": "The simple payback is 12.4 years. [1]", "guard": true, "exact": true}
+{"index": 97, "kind": "answer", "answer": "The project draws \u20b93.164 crore of debt and minimum annual DSCR is 1.57x. [1]", "guard": true, "exact": true}
+{"index": 98, "kind": "answer", "answer": "The lowest is in December at 3.829 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 99, "kind": "answer", "answer": "Pre-tax LCOE is \u20b94.791/kWh and the NPV breakeven tariff is \u20b94.791/kWh. [1]", "guard": true, "exact": true}
+{"index": 100, "kind": "answer", "answer": "The lowest is in December at 3.829 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 101, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 102, "kind": "answer", "answer": "P50 NPV is \u20b9-2.661 crore. [1]", "guard": true, "exact": true}
+{"index": 103, "kind": "answer", "answer": "Project IRR is 6.90%. [1]", "guard": true, "exact": true}
+{"index": 104, "kind": "answer", "answer": "Project IRR is 6.90%. [2]", "guard": true, "exact": true}
+{"index": 105, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 106, "kind": "answer", "answer": "Weather-only P90 is 2,714.6 MWh with \u20b9-2.985 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 107, "kind": "answer", "answer": "The project draws \u20b93.164 crore of debt and minimum annual DSCR is 1.57x. [1]", "guard": true, "exact": true}
+{"index": 108, "kind": "answer", "answer": "At 23.213\u00b0, 82.868\u00b0, P50 annual generation is 2,874.2 MWh for 2 MW. [1]", "guard": true, "exact": true}
+{"index": 109, "kind": "answer", "answer": "Weather is gridded and nearby plots can share a cell. [1]", "guard": true, "exact": true}
+{"index": 110, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 111, "kind": "answer", "answer": "P50 NPV is \u20b9-0.488 crore. [1]", "guard": true, "exact": true}
+{"index": 112, "kind": "answer", "answer": "The project draws \u20b93.692 crore of debt and minimum annual DSCR is 2.17x. [1]", "guard": true, "exact": true}
+{"index": 113, "kind": "answer", "answer": "Pre-tax LCOE is \u20b94.955/kWh and the NPV breakeven tariff is \u20b94.955/kWh. [1]", "guard": true, "exact": true}
+{"index": 114, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 115, "kind": "answer", "answer": "Upfront capex is \u20b99.230 crore. [1]", "guard": true, "exact": true}
+{"index": 116, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.637 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 117, "kind": "answer", "answer": "Project IRR is 11.07%. [1]", "guard": true, "exact": true}
+{"index": 118, "kind": "answer", "answer": "The project draws \u20b93.692 crore of debt and minimum annual DSCR is 2.17x. [1]", "guard": true, "exact": true}
+{"index": 119, "kind": "answer", "answer": "The project draws \u20b93.692 crore of debt and minimum annual DSCR is 2.17x. [1]", "guard": true, "exact": true}
+{"index": 120, "kind": "answer", "answer": "Project IRR is 11.07%. [2]", "guard": true, "exact": true}
+{"index": 121, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.637 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 122, "kind": "answer", "answer": "Equity IRR is 12.16%. [1]", "guard": true, "exact": true}
+{"index": 123, "kind": "answer", "answer": "Weather is gridded and nearby plots can share a cell. [1]", "guard": true, "exact": true}
+{"index": 124, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 125, "kind": "answer", "answer": "Upfront capex is \u20b92.410 crore. [1]", "guard": true, "exact": true}
+{"index": 126, "kind": "answer", "answer": "Weather-only P90 is 643.7 MWh with \u20b9-1.655 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 127, "kind": "answer", "answer": "The simple payback is 22.8 years. [1]", "guard": true, "exact": true}
+{"index": 128, "kind": "answer", "answer": "The lowest is in November at 4.601 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 129, "kind": "answer", "answer": "Upfront capex is \u20b92.410 crore. [1]", "guard": true, "exact": true}
+{"index": 130, "kind": "answer", "answer": "Pre-tax LCOE is \u20b96.356/kWh and the NPV breakeven tariff is \u20b96.356/kWh. [1]", "guard": true, "exact": true}
+{"index": 131, "kind": "answer", "answer": "The simple payback is 22.8 years. [1]", "guard": true, "exact": true}
+{"index": 132, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 133, "kind": "answer", "answer": "Upfront capex is \u20b92.410 crore. [1]", "guard": true, "exact": true}
+{"index": 134, "kind": "answer", "answer": "At 8.681\u00b0, 76.852\u00b0, P50 annual generation is 658.6 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 135, "kind": "answer", "answer": "The bundled NASA POWER archive covers India from 2001 through 2025 and contains monthly global and diffuse horizontal irradiation and air temperature. [1]", "guard": true, "exact": true}
+{"index": 136, "kind": "answer", "answer": "Payback measures when undiscounted cumulative cash flow first becomes positive. [2]", "guard": true, "exact": true}
+{"index": 137, "kind": "refusal", "answer": "I cannot answer this from the supplied evidence. [1]", "guard": true, "exact": false}
+{"index": 138, "kind": "answer", "answer": "Project IRR is 3.35%. [1]", "guard": true, "exact": true}
+{"index": 139, "kind": "answer", "answer": "At 17.984\u00b0, 73.464\u00b0, P50 annual generation is 649.9 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 140, "kind": "answer", "answer": "The lowest is in July at 3.264 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 141, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 142, "kind": "answer", "answer": "Weather-only P90 is 625.1 MWh with \u20b9-1.214 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 143, "kind": "answer", "answer": "At 17.984\u00b0, 73.464\u00b0, P50 annual generation is 649.9 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 144, "kind": "answer", "answer": "The simple payback is 18.0 years. [1]", "guard": true, "exact": true}
+{"index": 145, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.922 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 146, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 147, "kind": "answer", "answer": "The lowest is in July at 3.264 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 148, "kind": "answer", "answer": "The project draws \u20b91.035 crore of debt and minimum annual DSCR is 0.85x. [1]", "guard": true, "exact": true}
+{"index": 149, "kind": "answer", "answer": "P50 NPV is \u20b9-1.174 crore. [1]", "guard": true, "exact": true}
+{"index": 150, "kind": "answer", "answer": "Weather is gridded and nearby plots can share a cell. [1]", "guard": true, "exact": true}
+{"index": 151, "kind": "answer", "answer": "Equity IRR is 8.41%. [1]", "guard": true, "exact": true}
+{"index": 152, "kind": "answer", "answer": "The project draws \u20b930.212 crore of debt and minimum annual DSCR is 1.62x. [1]", "guard": true, "exact": true}
+{"index": 153, "kind": "answer", "answer": "The project draws \u20b930.212 crore of debt and minimum annual DSCR is 1.62x. [1]", "guard": true, "exact": true}
+{"index": 154, "kind": "answer", "answer": "Weather-only P90 is 28,126.3 MWh with \u20b9-3.451 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 155, "kind": "answer", "answer": "P50 NPV is \u20b92.617 crore. [1]", "guard": true, "exact": true}
+{"index": 156, "kind": "answer", "answer": "Weather-only P90 is 28,126.3 MWh with \u20b9-3.451 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 157, "kind": "answer", "answer": "The project draws \u20b930.212 crore of debt and minimum annual DSCR is 1.62x. [1]", "guard": true, "exact": true}
+{"index": 158, "kind": "answer", "answer": "The simple payback is 10.5 years. [1]", "guard": true, "exact": true}
+{"index": 159, "kind": "answer", "answer": "At 23.786\u00b0, 76.618\u00b0, P50 annual generation is 30,166.5 MWh for 20 MW. [1]", "guard": true, "exact": true}
+{"index": 160, "kind": "answer", "answer": "The simple payback is 10.5 years. [1]", "guard": true, "exact": true}
+{"index": 161, "kind": "answer", "answer": "P50 NPV is \u20b92.617 crore. [1]", "guard": true, "exact": true}
+{"index": 162, "kind": "answer", "answer": "Equity returns and debt service use a separate loan schedule. [2]", "guard": true, "exact": true}
+{"index": 163, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 164, "kind": "answer", "answer": "The simple payback is 7.6 years. [1]", "guard": true, "exact": true}
+{"index": 165, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.743/kWh and the NPV breakeven tariff is \u20b92.743/kWh. [1]", "guard": true, "exact": true}
+{"index": 166, "kind": "answer", "answer": "Weather-only P90 is 1,421.1 MWh with \u20b92.246 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 167, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 168, "kind": "answer", "answer": "Project IRR is 12.52%. [1]", "guard": true, "exact": true}
+{"index": 169, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.743/kWh and the NPV breakeven tariff is \u20b92.743/kWh. [1]", "guard": true, "exact": true}
+{"index": 170, "kind": "answer", "answer": "Project IRR is 12.52%. [1]", "guard": true, "exact": true}
+{"index": 171, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.798 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 172, "kind": "answer", "answer": "Project IRR is 12.52%. [1]", "guard": true, "exact": true}
+{"index": 173, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.798 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 174, "kind": "answer", "answer": "Weather-only P90 is 1,421.1 MWh with \u20b92.246 crore NPV. [2]", "guard": true, "exact": true}
+{"index": 175, "kind": "answer", "answer": "Weather-only P90 is 1,421.1 MWh with \u20b92.246 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 176, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": true}
+{"index": 177, "kind": "answer", "answer": "P50 NPV is \u20b9-0.872 crore. [1]", "guard": true, "exact": true}
+{"index": 178, "kind": "answer", "answer": "Project IRR is 3.49%. [1]", "guard": true, "exact": true}
+{"index": 179, "kind": "answer", "answer": "Project IRR is 3.49%. [1]", "guard": true, "exact": true}
+{"index": 180, "kind": "answer", "answer": "The simple payback is 16.3 years. [1]", "guard": true, "exact": true}
+{"index": 181, "kind": "answer", "answer": "P50 NPV is \u20b9-0.872 crore. [1]", "guard": true, "exact": true}
+{"index": 182, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.397 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 183, "kind": "answer", "answer": "The lowest is in December at 4.017 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 184, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 185, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.397 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 186, "kind": "answer", "answer": "Pre-tax LCOE is \u20b93.889/kWh and the NPV breakeven tariff is \u20b93.889/kWh. [1]", "guard": true, "exact": true}
+{"index": 187, "kind": "answer", "answer": "Weather-only P90 is 653.8 MWh with \u20b9-0.900 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 188, "kind": "answer", "answer": "Pre-tax LCOE is \u20b93.889/kWh and the NPV breakeven tariff is \u20b93.889/kWh. [1]", "guard": true, "exact": true}
+{"index": 189, "kind": "answer", "answer": "Net present value (NPV) discounts future operating cash flows in rupees and subtracts upfront capital and grid connection costs. [1]", "guard": true, "exact": true}
+{"index": 190, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 191, "kind": "answer", "answer": "At 11.666\u00b0, 92.746\u00b0, P50 annual generation is 64,940.2 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 192, "kind": "answer", "answer": "At 11.666\u00b0, 92.746\u00b0, P50 annual generation is 64,940.2 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 193, "kind": "answer", "answer": "P50 NPV is \u20b9-26.579 crore. [1]", "guard": true, "exact": true}
+{"index": 194, "kind": "answer", "answer": "Pre-tax LCOE is \u20b93.700/kWh and the NPV breakeven tariff is \u20b93.700/kWh. [1]", "guard": true, "exact": true}
+{"index": 195, "kind": "answer", "answer": "Pre-tax LCOE is \u20b93.700/kWh and the NPV breakeven tariff is \u20b93.700/kWh. [1]", "guard": true, "exact": true}
+{"index": 196, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 197, "kind": "answer", "answer": "Upfront capex is \u20b9209.180 crore. [1]", "guard": true, "exact": true}
+{"index": 198, "kind": "answer", "answer": "At 11.666\u00b0, 92.746\u00b0, P50 annual generation is 64,940.2 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 199, "kind": "answer", "answer": "Equity IRR is 2.26%. [1]", "guard": true, "exact": true}
+{"index": 200, "kind": "answer", "answer": "The project draws \u20b9146.426 crore of debt and minimum annual DSCR is 0.68x. [1]", "guard": true, "exact": true}
+{"index": 201, "kind": "answer", "answer": "Equity IRR is 2.26%. [1]", "guard": true, "exact": true}
+{"index": 202, "kind": "answer", "answer": "The simple payback is 13.1 years. [1]", "guard": true, "exact": true}
+{"index": 203, "kind": "answer", "answer": "Equity IRR is 2.26%. [1]", "guard": true, "exact": true}
+{"index": 204, "kind": "answer", "answer": "Equity returns and debt service use a separate loan schedule. [2]", "guard": true, "exact": true}
+{"index": 205, "kind": "answer", "answer": "The simple payback is 9.3 years. [1]", "guard": true, "exact": true}
+{"index": 206, "kind": "answer", "answer": "Project IRR is 9.54%. [1]", "guard": true, "exact": true}
+{"index": 207, "kind": "answer", "answer": "Project IRR is 9.54%. [2]", "guard": true, "exact": true}
+{"index": 208, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.948 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 209, "kind": "answer", "answer": "Equity IRR is 11.03%. [1]", "guard": true, "exact": true}
+{"index": 210, "kind": "answer", "answer": "The simple payback is 9.3 years. [1]", "guard": true, "exact": true}
+{"index": 211, "kind": "answer", "answer": "Weather-only P90 is 6,401.8 MWh with \u20b93.035 crore NPV. [2]", "guard": true, "exact": true}
+{"index": 212, "kind": "answer", "answer": "The lowest is in January at 2.986 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 213, "kind": "answer", "answer": "At 30.582\u00b0, 74.833\u00b0, P50 annual generation is 6,560.1 MWh for 5 MW. [1]", "guard": true, "exact": true}
+{"index": 214, "kind": "answer", "answer": "The simple payback is 9.3 years. [1]", "guard": true, "exact": true}
+{"index": 215, "kind": "answer", "answer": "The project draws \u20b913.272 crore of debt and minimum annual DSCR is 1.37x. [1]", "guard": true, "exact": true}
+{"index": 216, "kind": "answer", "answer": "Pre-tax LCOE is \u20b93.754/kWh and the NPV breakeven tariff is \u20b93.754/kWh. [1]", "guard": true, "exact": true}
+{"index": 217, "kind": "answer", "answer": "Upfront capex is \u20b922.120 crore. [1]", "guard": true, "exact": true}
+{"index": 218, "kind": "refusal", "answer": "I cannot answer this from the supplied evidence. [1]", "guard": true, "exact": false}
+{"index": 219, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.912 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 220, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 221, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.912 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 222, "kind": "answer", "answer": "The simple payback is 12.6 years. [1]", "guard": true, "exact": true}
+{"index": 223, "kind": "answer", "answer": "The lowest is in July at 3.722 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 224, "kind": "answer", "answer": "The simple payback is 12.6 years. [1]", "guard": true, "exact": true}
+{"index": 225, "kind": "answer", "answer": "At 21.971\u00b0, 80.466\u00b0, P50 annual generation is 65,662.0 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 226, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": true}
+{"index": 227, "kind": "answer", "answer": "The simple payback is 12.6 years. [1]", "guard": true, "exact": true}
+{"index": 228, "kind": "answer", "answer": "Upfront capex is \u20b9142.020 crore. [1]", "guard": true, "exact": true}
+{"index": 229, "kind": "answer", "answer": "Net present value (NPV) discounts future operating cash flows in rupees and subtracts upfront capital and grid connection costs. [1]", "guard": true, "exact": true}
+{"index": 230, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 231, "kind": "answer", "answer": "Equity IRR is 8.64%. [1]", "guard": true, "exact": true}
+{"index": 232, "kind": "answer", "answer": "At Charanka the uncalibrated holdout MAE is 494.3 MWh and the calibrated MAE is 1436.4 MWh. [1]", "guard": true, "exact": true}
+{"index": 233, "kind": "answer", "answer": "Project IRR is 9.39%. [2]", "guard": true, "exact": true}
+{"index": 234, "kind": "answer", "answer": "The project draws \u20b91.365 crore of debt and minimum annual DSCR is 0.94x. [1]", "guard": true, "exact": true}
+{"index": 235, "kind": "answer", "answer": "Equity IRR is 8.64%. [1]", "guard": true, "exact": true}
+{"index": 236, "kind": "answer", "answer": "The simple payback is 10.4 years. [1]", "guard": true, "exact": true}
+{"index": 237, "kind": "answer", "answer": "At 20.021\u00b0, 78.546\u00b0, P50 annual generation is 757.4 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 238, "kind": "answer", "answer": "The simple payback is 10.4 years. [1]", "guard": true, "exact": true}
+{"index": 239, "kind": "answer", "answer": "Upfront capex is \u20b91.950 crore. [1]", "guard": true, "exact": true}
+{"index": 240, "kind": "answer", "answer": "At 20.021\u00b0, 78.546\u00b0, P50 annual generation is 757.4 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 241, "kind": "answer", "answer": "The lowest is in July at 3.981 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 242, "kind": "answer", "answer": "The simple payback is 10.4 years. [1]", "guard": true, "exact": true}
+{"index": 243, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 244, "kind": "answer", "answer": "Upfront capex is \u20b9150.260 crore. [1]", "guard": true, "exact": true}
+{"index": 245, "kind": "answer", "answer": "Weather-only P90 is 65,006.5 MWh with \u20b965.192 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 246, "kind": "answer", "answer": "Weather-only P90 is 65,006.5 MWh with \u20b965.192 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 247, "kind": "answer", "answer": "At 18.812\u00b0, 82.71\u00b0, P50 annual generation is 67,337.5 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 248, "kind": "answer", "answer": "The simple payback is 7.4 years. [1]", "guard": true, "exact": true}
+{"index": 249, "kind": "answer", "answer": "P50 NPV is \u20b973.403 crore. [1]", "guard": true, "exact": true}
+{"index": 250, "kind": "answer", "answer": "The lowest is in July at 3.415 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 251, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 252, "kind": "answer", "answer": "The simple payback is 7.4 years. [1]", "guard": true, "exact": true}
+{"index": 253, "kind": "answer", "answer": "Net present value (NPV) discounts future operating cash flows in rupees and subtracts upfront capital and grid connection costs. [1]", "guard": true, "exact": true}
+{"index": 254, "kind": "answer", "answer": "Upfront capex is \u20b923.410 crore. [1]", "guard": true, "exact": true}
+{"index": 255, "kind": "answer", "answer": "P50 NPV is \u20b94.385 crore. [1]", "guard": true, "exact": true}
+{"index": 256, "kind": "answer", "answer": "Weather-only P90 is 7,025.4 MWh with \u20b92.719 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 257, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.733 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 258, "kind": "answer", "answer": "At 19.044\u00b0, 79.35\u00b0, P50 annual generation is 7,413.2 MWh for 5 MW. [1]", "guard": true, "exact": true}
+{"index": 259, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 260, "kind": "answer", "answer": "The project draws \u20b916.387 crore of debt and minimum annual DSCR is 0.78x. [1]", "guard": true, "exact": true}
+{"index": 261, "kind": "answer", "answer": "P50 NPV is \u20b94.385 crore. [1]", "guard": true, "exact": true}
+{"index": 262, "kind": "answer", "answer": "Equity IRR is 7.14%. [1]", "guard": true, "exact": true}
+{"index": 263, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.733 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 264, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 265, "kind": "answer", "answer": "Weather-only P90 is 7,025.4 MWh with \u20b92.719 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 266, "kind": "answer", "answer": "Weather-only P90 is 7,025.4 MWh with \u20b92.719 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 267, "kind": "answer", "answer": "Payback measures when undiscounted cumulative cash flow first becomes positive. [2]", "guard": true, "exact": true}
+{"index": 268, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 269, "kind": "answer", "answer": "The simple payback is 10.8 years. [1]", "guard": true, "exact": true}
+{"index": 270, "kind": "answer", "answer": "Upfront capex is \u20b97.310 crore. [1]", "guard": true, "exact": true}
+{"index": 271, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 272, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 273, "kind": "answer", "answer": "Project IRR is 6.58%. [1]", "guard": true, "exact": true}
+{"index": 274, "kind": "answer", "answer": "At 29.709\u00b0, 73.625\u00b0, P50 annual generation is 3,004.3 MWh for 2 MW. [1]", "guard": true, "exact": true}
+{"index": 275, "kind": "answer", "answer": "The lowest is in December at 3.085 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 276, "kind": "answer", "answer": "P50 NPV is \u20b9-0.391 crore. [1]", "guard": true, "exact": true}
+{"index": 277, "kind": "answer", "answer": "The simple payback is 20.5 years. [1]", "guard": true, "exact": true}
+{"index": 278, "kind": "answer", "answer": "P50 NPV is \u20b9-55.449 crore. [1]", "guard": true, "exact": true}
+{"index": 279, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 280, "kind": "answer", "answer": "The project draws \u20b959.094 crore of debt and minimum annual DSCR is 0.42x. [1]", "guard": true, "exact": true}
+{"index": 281, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.556 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 282, "kind": "answer", "answer": "Pre-tax LCOE is \u20b95.988/kWh and the NPV breakeven tariff is \u20b95.988/kWh. [1]", "guard": true, "exact": true}
+{"index": 283, "kind": "answer", "answer": "Project IRR is 0.99%. [1]", "guard": true, "exact": true}
+{"index": 284, "kind": "answer", "answer": "The simple payback is 20.5 years. [1]", "guard": true, "exact": true}
+{"index": 285, "kind": "answer", "answer": "Equity IRR is -8.52%. [1]", "guard": true, "exact": true}
+{"index": 286, "kind": "answer", "answer": "Weather-only P90 is 25,071.3 MWh with \u20b9-57.402 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 287, "kind": "answer", "answer": "The lowest is in July at 3.864 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 288, "kind": "answer", "answer": "Upfront capex is \u20b984.420 crore. [1]", "guard": true, "exact": true}
+{"index": 289, "kind": "answer", "answer": "Upfront capex is \u20b9170.120 crore. [1]", "guard": true, "exact": true}
+{"index": 290, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.701 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 291, "kind": "answer", "answer": "Equity IRR is 19.95%. [1]", "guard": true, "exact": true}
+{"index": 292, "kind": "answer", "answer": "Weather-only P90 is 67,778.0 MWh with \u20b9121.397 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 293, "kind": "answer", "answer": "Weather-only P90 is 67,778.0 MWh with \u20b9121.397 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 294, "kind": "answer", "answer": "Project IRR is 14.89%. [1]", "guard": true, "exact": true}
+{"index": 295, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.782/kWh and the NPV breakeven tariff is \u20b92.782/kWh. [1]", "guard": true, "exact": true}
+{"index": 296, "kind": "answer", "answer": "Project IRR is 14.89%. [2]", "guard": true, "exact": true}
+{"index": 297, "kind": "answer", "answer": "At 23.36\u00b0, 82.997\u00b0, P50 annual generation is 71,717.4 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 298, "kind": "answer", "answer": "P50 NPV is \u20b9140.351 crore. [1]", "guard": true, "exact": true}
+{"index": 299, "kind": "answer", "answer": "Upfront capex is \u20b9170.120 crore. [1]", "guard": true, "exact": true}
+{"index": 300, "kind": "answer", "answer": "Project IRR is 14.89%. [1]", "guard": true, "exact": true}
+{"index": 301, "kind": "answer", "answer": "Weather-only P90 is 67,778.0 MWh with \u20b9121.397 crore NPV. [2]", "guard": true, "exact": true}
+{"index": 302, "kind": "answer", "answer": "Compare only the same project, allocation scope, currency and cost basis across study versions. [1]", "guard": true, "exact": true}
+{"index": 303, "kind": "answer", "answer": "The project yield model uses archived weather and physical equations. [2]", "guard": true, "exact": true}
+{"index": 304, "kind": "answer", "answer": "The lowest is in August at 3.776 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 305, "kind": "answer", "answer": "The simple payback is 13.1 years. [1]", "guard": true, "exact": true}
+{"index": 306, "kind": "answer", "answer": "P50 NPV is \u20b9-1.434 crore. [1]", "guard": true, "exact": true}
+{"index": 307, "kind": "answer", "answer": "At 21.324\u00b0, 74.568\u00b0, P50 annual generation is 2,808.5 MWh for 2 MW. [1]", "guard": true, "exact": true}
+{"index": 308, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 309, "kind": "answer", "answer": "The highest modeled sunlight is in May at 7.229 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 310, "kind": "answer", "answer": "The simple payback is 13.1 years. [1]", "guard": true, "exact": true}
+{"index": 311, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 312, "kind": "answer", "answer": "Payback measures when undiscounted cumulative cash flow first becomes positive. [2]", "guard": true, "exact": true}
+{"index": 313, "kind": "answer", "answer": "Equity IRR is 5.77%. [1]", "guard": true, "exact": true}
+{"index": 314, "kind": "answer", "answer": "Pre-tax LCOE is \u20b93.587/kWh and the NPV breakeven tariff is \u20b93.587/kWh. [1]", "guard": true, "exact": true}
+{"index": 315, "kind": "answer", "answer": "Pre-tax LCOE is \u20b93.587/kWh and the NPV breakeven tariff is \u20b93.587/kWh. [1]", "guard": true, "exact": true}
+{"index": 316, "kind": "answer", "answer": "The lowest is in December at 3.367 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 317, "kind": "answer", "answer": "At 24.016\u00b0, 85.338\u00b0, P50 annual generation is 1,400.1 MWh for 1 MW. [1]", "guard": true, "exact": true}
+{"index": 318, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.372 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 319, "kind": "answer", "answer": "At 24.016\u00b0, 85.338\u00b0, P50 annual generation is 1,400.1 MWh for 1 MW. [1]", "guard": true, "exact": true}
+{"index": 320, "kind": "answer", "answer": "The simple payback is 13.6 years. [1]", "guard": true, "exact": true}
+{"index": 321, "kind": "answer", "answer": "Equity IRR is 5.77%. [1]", "guard": true, "exact": true}
+{"index": 322, "kind": "answer", "answer": "P50 NPV is \u20b90.300 crore. [1]", "guard": true, "exact": true}
+{"index": 323, "kind": "answer", "answer": "P50 NPV is \u20b90.300 crore. [1]", "guard": true, "exact": true}
+{"index": 324, "kind": "answer", "answer": "The project draws \u20b92.802 crore of debt and minimum annual DSCR is 0.94x. [1]", "guard": true, "exact": true}
+{"index": 325, "kind": "answer", "answer": "Project IRR is 6.48%. [2]", "guard": true, "exact": true}
+{"index": 326, "kind": "answer", "answer": "Net present value (NPV) discounts future operating cash flows in rupees and subtracts upfront capital and grid connection costs. [1]", "guard": true, "exact": true}
+{"index": 327, "kind": "refusal", "answer": "I cannot answer this from the supplied evidence. [1]", "guard": true, "exact": true}
+{"index": 328, "kind": "answer", "answer": "The simple payback is 20.8 years. [1]", "guard": true, "exact": true}
+{"index": 329, "kind": "answer", "answer": "Upfront capex is \u20b98.440 crore. [1]", "guard": true, "exact": true}
+{"index": 330, "kind": "answer", "answer": "At 29.394\u00b0, 78.674\u00b0, P50 annual generation is 2,661.3 MWh for 2 MW. [1]", "guard": true, "exact": true}
+{"index": 331, "kind": "answer", "answer": "Pre-tax LCOE is \u20b95.388/kWh and the NPV breakeven tariff is \u20b95.388/kWh. [1]", "guard": true, "exact": true}
+{"index": 332, "kind": "answer", "answer": "P50 NPV is \u20b9-5.313 crore. [1]", "guard": true, "exact": true}
+{"index": 333, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.844 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 334, "kind": "answer", "answer": "The highest modeled sunlight is in May at 6.844 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 335, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 336, "kind": "answer", "answer": "Pre-tax LCOE is \u20b95.388/kWh and the NPV breakeven tariff is \u20b95.388/kWh. [1]", "guard": true, "exact": true}
+{"index": 337, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 338, "kind": "answer", "answer": "Project IRR is 2.94%. [2]", "guard": true, "exact": true}
+{"index": 339, "kind": "answer", "answer": "At 29.394\u00b0, 78.674\u00b0, P50 annual generation is 2,661.3 MWh for 2 MW. [1]", "guard": true, "exact": true}
+{"index": 340, "kind": "answer", "answer": "Upfront capex includes modules, inverters, balance of system, EPC, land and grid evacuation. [2]", "guard": true, "exact": true}
+{"index": 341, "kind": "answer", "answer": "At 16.396\u00b0, 78.627\u00b0, P50 annual generation is 721.8 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 342, "kind": "answer", "answer": "Weather-only P90 is 684.1 MWh with \u20b90.990 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 343, "kind": "answer", "answer": "Weather-only P90 is 684.1 MWh with \u20b90.990 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 344, "kind": "answer", "answer": "The lowest is in December at 4.508 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 345, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.613 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 346, "kind": "answer", "answer": "The simple payback is 8.5 years. [1]", "guard": true, "exact": true}
+{"index": 347, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 348, "kind": "answer", "answer": "Upfront capex is \u20b91.880 crore. [1]", "guard": true, "exact": true}
+{"index": 349, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 350, "kind": "answer", "answer": "At 16.396\u00b0, 78.627\u00b0, P50 annual generation is 721.8 MWh for 0.5 MW. [1]", "guard": true, "exact": true}
+{"index": 351, "kind": "answer", "answer": "P50 NPV is \u20b91.160 crore. [1]", "guard": true, "exact": true}
+{"index": 352, "kind": "answer", "answer": "Pre-tax LCOE is \u20b92.802/kWh and the NPV breakeven tariff is \u20b92.802/kWh. [1]", "guard": true, "exact": true}
+{"index": 353, "kind": "answer", "answer": "Net present value (NPV) discounts future operating cash flows in rupees and subtracts upfront capital and grid connection costs. [1]", "guard": true, "exact": true}
+{"index": 354, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": true}
+{"index": 355, "kind": "answer", "answer": "Project IRR is 10.10%. [1]", "guard": true, "exact": true}
+{"index": 356, "kind": "answer", "answer": "At 23.371\u00b0, 85.862\u00b0, P50 annual generation is 2,413.0 MWh for 2 MW. [1]", "guard": true, "exact": true}
+{"index": 357, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 358, "kind": "answer", "answer": "Weather-only P90 is 2,293.8 MWh with \u20b91.364 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 359, "kind": "answer", "answer": "The highest modeled sunlight is in April at 6.26 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 360, "kind": "answer", "answer": "The lowest is in December at 3.527 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 361, "kind": "answer", "answer": "Weather-only P90 is 2,293.8 MWh with \u20b91.364 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 362, "kind": "answer", "answer": "P50 NPV is \u20b91.832 crore. [1]", "guard": true, "exact": true}
+{"index": 363, "kind": "answer", "answer": "The simple payback is 9.5 years. [1]", "guard": true, "exact": true}
+{"index": 364, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 365, "kind": "answer", "answer": "At 27.15\u00b0, 76.583\u00b0, P50 annual generation is 63,734.3 MWh for 50 MW. [1]", "guard": true, "exact": true}
+{"index": 366, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 367, "kind": "answer", "answer": "Equity IRR is 0.99%. [1]", "guard": true, "exact": true}
+{"index": 368, "kind": "answer", "answer": "P50 NPV is \u20b9-93.107 crore. [1]", "guard": true, "exact": true}
+{"index": 369, "kind": "answer", "answer": "The simple payback is 17.0 years. [1]", "guard": true, "exact": true}
+{"index": 370, "kind": "answer", "answer": "The project draws \u20b999.745 crore of debt and minimum annual DSCR is 0.79x. [1]", "guard": true, "exact": true}
+{"index": 371, "kind": "answer", "answer": "P50 NPV is \u20b9-93.107 crore. [1]", "guard": true, "exact": true}
+{"index": 372, "kind": "answer", "answer": "The lowest is in December at 3.249 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 373, "kind": "answer", "answer": "Equity IRR is 0.99%. [1]", "guard": true, "exact": true}
+{"index": 374, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 375, "kind": "answer", "answer": "Equity IRR is 0.99%. [1]", "guard": true, "exact": true}
+{"index": 376, "kind": "answer", "answer": "Weather-only P90 is 60,405.7 MWh with \u20b9-100.453 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 377, "kind": "answer", "answer": "Pre-tax LCOE is \u20b94.421/kWh and the NPV breakeven tariff is \u20b94.421/kWh. [1]", "guard": true, "exact": true}
+{"index": 378, "kind": "answer", "answer": "Equity returns and debt service use a separate loan schedule. [2]", "guard": true, "exact": true}
+{"index": 379, "kind": "answer", "answer": "P50 NPV is \u20b9-0.498 crore. [1]", "guard": true, "exact": true}
+{"index": 380, "kind": "answer", "answer": "The lowest is in January at 2.696 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 381, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 382, "kind": "answer", "answer": "Project IRR is 8.89%. [1]", "guard": true, "exact": true}
+{"index": 383, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 384, "kind": "answer", "answer": "The simple payback is 9.6 years. [1]", "guard": true, "exact": true}
+{"index": 385, "kind": "answer", "answer": "Project IRR is 8.89%. [1]", "guard": true, "exact": true}
+{"index": 386, "kind": "answer", "answer": "The lowest is in January at 2.696 kWh/m\u00b2/day. [1]", "guard": true, "exact": true}
+{"index": 387, "kind": "answer", "answer": "Weather-only P90 is 2,829.7 MWh with \u20b9-0.729 crore NPV. [1]", "guard": true, "exact": true}
+{"index": 388, "kind": "answer", "answer": "The simple payback is 9.6 years. [1]", "guard": true, "exact": true}
+{"index": 389, "kind": "answer", "answer": "P50 NPV is \u20b9-0.498 crore. [1]", "guard": true, "exact": true}
+{"index": 390, "kind": "answer", "answer": "P50 and P90 come from the median and 10th percentile of 25 replayed weather years with project costs fixed. [1]", "guard": true, "exact": true}
+{"index": 391, "kind": "refusal", "answer": "The supplied evidence does not state this. [1]", "guard": true, "exact": false}
+{"index": 392, "kind": "answer", "answer": "The bundled NASA POWER archive covers India from 2001 through 2025 and contains monthly global and diffuse horizontal irradiation and air temperature. [1]", "guard": true, "exact": true}
+{"index": 393, "kind": "refusal", "answer": "I cannot answer this from the supplied evidence. [1]", "guard": true, "exact": false}

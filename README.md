@@ -43,7 +43,7 @@ P50 and P90 reflect historical weather variation. Monthly data and coarse grid s
 
 ## Evidence review and optional training
 
-For local AI on Windows, install the Python requirements above and Ollama with `llama-server.exe` in its default installation directory. From `solar-atlas`, run `python start_evidence.py` instead of starting a separate web server. The rank-16 adapter is included. Git users must supply the unmodified Qwen3-4B-Instruct-2507 Q4_K_M base as `models/qwen3-4b-Q4_K_M.gguf`. The full offline model ZIP already includes this file. See the [launch guide](solar-atlas/README.md#launch-and-evaluation).
+For local AI on Linux, macOS or Windows, install the Python requirements above and put llama.cpp's `llama-server` on PATH. Windows can also use the copy bundled with Ollama. From `solar-atlas`, run `python start_evidence.py` instead of starting a separate web server. The rank-16 adapter is included. Git users must supply the unmodified Qwen3-4B-Instruct-2507 Q4_K_M base as `models/qwen3-4b-Q4_K_M.gguf`. The full offline model ZIP already includes this file. See the [launch guide](solar-atlas/README.md#launch-and-evaluation) and [checkpoint 781 results](solar-atlas/README.md#surya-evidence-checkpoint-781).
 
 The app can return source excerpts with citations. To generate answers, configure `SOLAR_LLM_URL` with a trusted OpenAI-compatible chat completions endpoint. The app sends study excerpts to that endpoint.
 

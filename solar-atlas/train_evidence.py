@@ -124,6 +124,9 @@ def main():
     destination = args.output / 'best-adapter'
     trainer.save_model(str(destination))
     tokenizer.save_pretrained(destination)
+    with (args.output / 'training-history.jsonl').open('w', encoding='utf-8') as history:
+        for entry in trainer.state.log_history:
+            history.write(json.dumps(entry) + '\n')
     model = trainer.model
     model.gradient_checkpointing_disable()
     model.config.use_cache = True

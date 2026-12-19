@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 405">
+<title>Checkpoint 781 training and validation loss by optimizer step</title>
+<rect width="820" height="405" fill="#fff"/>
+<g font-family="Arial,sans-serif" font-size="14" fill="#243445">
+<text x="25" y="31" font-size="18" font-weight="bold">Loss (log scale)</text>
+<text x="415" y="31" fill="#006b75">Training · 10-step intervals</text>
+<text x="620" y="31" fill="#b74412">● Validation</text>
+<path d="M85 65.0h680" stroke="#d7dfe5"/>
+<text x="74" y="70.0" text-anchor="end">1</text>
+<path d="M85 150.0h680" stroke="#d7dfe5"/>
+<text x="74" y="155.0" text-anchor="end">0.1</text>
+<path d="M85 235.0h680" stroke="#d7dfe5"/>
+<text x="74" y="240.0" text-anchor="end">0.01</text>
+<path d="M85 320.0h680" stroke="#d7dfe5"/>
+<text x="74" y="325.0" text-anchor="end">0.001</text>
+<text x="85.0" y="360" text-anchor="middle">0</text>
+<text x="170.0" y="360" text-anchor="middle">100</text>
+<text x="255.0" y="360" text-anchor="middle">200</text>
+<text x="340.0" y="360" text-anchor="middle">300</text>
+<text x="425.0" y="360" text-anchor="middle">400</text>
+<text x="510.0" y="360" text-anchor="middle">500</text>
+<text x="595.0" y="360" text-anchor="middle">600</text>
+<text x="680.0" y="360" text-anchor="middle">700</text>
+<text x="765.0" y="360" text-anchor="middle">800</text>
+<polyline fill="none" stroke="#006b75" stroke-width="2" points="93.5,70.2 102.0,162.2 110.5,196.6 119.0,198.6 127.5,217.9 136.0,224.2 144.5,236.9 153.0,252.1 161.5,231.1 170.0,268.8 178.5,223.6 187.0,256.4 195.5,222.3 204.0,280.7 212.5,266.2 221.0,247.1 229.5,289.3 238.0,267.0 246.5,241.9 255.0,275.9 263.5,253.9 272.0,244.6 280.5,283.3 289.0,310.3 297.5,313.3 306.0,256.4 314.5,269.8 323.0,263.7 331.5,294.4 340.0,265.3 348.5,278.2 357.0,258.4 365.5,283.3 374.0,284.7 382.5,250.9 391.0,313.3 399.5,255.8 408.0,263.7 416.5,278.2 425.0,267.9 433.5,260.6 442.0,267.0 450.5,283.3 459.0,305.0 467.5,272.7 476.0,256.4 484.5,282.0 493.0,279.4 501.5,310.3 510.0,262.1 518.5,258.4 527.0,296.3 535.5,259.1 544.0,277.1 552.5,278.2 561.0,296.3 569.5,267.0 578.0,250.9 586.5,286.2 595.0,272.7 603.5,254.5 612.0,274.8 620.5,294.4 629.0,333.2 637.5,265.3 646.0,274.8 654.5,272.7 663.0,287.7 671.5,279.4 680.0,274.8 688.5,283.3 697.0,267.0 705.5,290.9 714.0,270.7 722.5,292.6 731.0,273.8 739.5,270.7 748.0,283.3"/>
+<circle cx="416.5" cy="254.5037213521062" r="6" fill="#b74412" stroke="white"/>
+<text x="416.5" y="239.5037213521062" text-anchor="end" fill="#a13309">0.0058958</text>
+<circle cx="748.85" cy="254.51914521688911" r="6" fill="#b74412" stroke="white"/>
+<text x="748.85" y="239.51914521688911" text-anchor="end" fill="#a13309">0.0058934</text>
+<text x="425" y="390" text-anchor="middle">Optimizer step</text></g></svg>

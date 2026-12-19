@@ -59,10 +59,26 @@ The training examples ask about monthly weather values supplied in the prompt. T
 
 ### Launch and evaluation
 
-For the newer rank-16 Surya Evidence adapter on Windows, run `python start_evidence.py` from this directory. Open http://127.0.0.1:3000 when ready. Ctrl+C stops both services. The launcher uses Ollama's bundled llama-server and two files in the application's `models` directory. It also checks `%LOCALAPPDATA%\surya-atlas-model` for the base.
+For the rank-16 Surya Evidence adapter, run `python start_evidence.py` from this directory. Open http://127.0.0.1:3000 when ready. Ctrl+C stops both services. The launcher looks for llama.cpp's `llama-server` on PATH or uses the copy bundled with Ollama on Windows. It verifies the active adapter using `/lora-adapters`. Use `--server /path/to/llama-server` to choose a binary, `--base /path/to/base.gguf` for another location, or `--gpu-layers 0` for CPU. Files normally go in `models/`. Windows also checks `%LOCALAPPDATA%\surya-atlas-model` for the base.
 
 - `qwen3-4b-Q4_K_M.gguf` is the unmodified Qwen3-4B-Instruct-2507 base.
 - `surya-evidence-r16.gguf` is the F16 adapter exported from `best-adapter` (rank 16, alpha 32, checkpoint 781).
+
+On Linux or macOS you can also start the two services directly. Use a llama.cpp build with Qwen3 and LoRA support. From this directory in the first terminal run
+
+```sh
+llama-server -m models/qwen3-4b-Q4_K_M.gguf \
+  --lora models/surya-evidence-r16.gguf \
+  --host 127.0.0.1 --port 8091 -c 4096 -np 1 --alias surya-evidence
+```
+
+In a second terminal run
+
+```sh
+SOLAR_MODEL=surya-evidence python3 server.py
+```
+
+The standalone web server binds to all interfaces. Use the Python launcher for a loopback-only app. The older `start-model.sh` downloads a different merged model. Do not apply this adapter to that model.
 
 To rebuild the adapter, use a Python environment with llama.cpp conversion dependencies. Set the paths to your llama.cpp checkout, original Hugging Face base directory and PEFT adapter directory.
 
@@ -85,7 +101,29 @@ Run python evaluate_model.py once per served model with SOLAR_MODEL set to its l
 For unsupported, truncated or thinking responses without a memo, the app records a synthetic question and cited answer for the retrieved topic in .surya-fallbacks/candidates.jsonl. It uses public documentation and a fixed example scenario. User text, coordinates, project values and model responses are excluded. Review and deduplicate candidates before adding them to the next training split. Keep held-out data separate.
 
 
-### Local evaluation
+### Surya Evidence checkpoint 781
+
+This run uses the **rank-16 adapter** with the unmodified Qwen3-4B-Instruct-2507 Q4_K_M base. The [public app benchmark](evaluation/public.jsonl) includes retrieval. The two evidence tests send frozen passages directly to the model. The guard checks citation indices and numbers. It can accept an incomplete answer. Exact match includes wording, punctuation and citations.
+
+| Evaluation | Guard passed | Exact reference |
+| --- | ---: | ---: |
+| Public app questions | 30/30 | No reference |
+| [Original test split](evaluation/test.jsonl) | 393/393 | 377/393 |
+| [New evidence cases](evaluation/novel-results.jsonl) | 50/50 | 0/50 |
+
+The public run had zero errors and zero fallbacks. Median response time was 0.75 seconds on an RTX 2050 with 4 GB VRAM. The historical 29/30 runs below used a different setup. A single extra guard pass does not establish a gain in accuracy.
+
+The original 3,915 examples contain **135 distinct question strings**. In the test split, 89 of 97 distinct questions and 385 of 393 rows reuse training wording. Documentation facts also repeat. Treat the original scores as a measure of template reproduction. All eight rows with unseen wording matched exactly, too few to establish generalization. All 370 answerable rows matched exactly. Seven of 23 refusals matched exactly. The other 16 used different refusal wording with the same citation.
+
+On the [50 separately authored questions](evaluation/novel.jsonl), an assistant review accepted **39/50** replies, including 33/40 answerable cases and 6/10 explicit refusals. For example, the model listed one shed's compatible inverters without identifying the model shared by both sheds. The guard accepted that answer. Verbatim matching rejected even correct paraphrases. See the [rubric, all 11 exclusions and reproduction commands](evaluation/README.md).
+
+#### Training history
+
+Checkpoint 781 logged 78 training intervals and two validation measurements. Validation loss was **0.00589582** at step 390 and **0.00589336** at step 781. The last logged training loss was 0.0027 at step 780. These values come from the saved trainer state. The [CSV](evaluation/loss.csv) preserves the logged precision. New notebook runs include `training-history.jsonl` in the results archive.
+
+![Training loss on a log scale with two validation observations](evaluation/loss.svg)
+
+### Earlier merged model evaluation
 
 The merged surya-4b-Q4_K_M.gguf is 2,497,279,040 bytes. Its SHA-256 is `265f01a6eb68d34ea2ea4c3493e6e522b0a0151d1628d427b9274ff6d03742d7`. The build used Qwen revision `cdbee75f17c01a7cc42f958dc650907174af0554` and merged all 144 LoRA projection updates in an F16 GGUF before quantization.
 
