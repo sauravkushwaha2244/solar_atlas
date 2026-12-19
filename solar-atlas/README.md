@@ -11,7 +11,7 @@ Use Python 3.10 or later. From this directory run:
     pip install -r requirements.txt
     python server.py
 
-Open http://localhost:3000. Set PORT to choose another port. This is a final-year prototype. Use a production application server/reverse proxy, TLS and rate limits for a public deployment. Run bash start-model.sh in a separate terminal on x86-64 Linux for local [Surya 4B generation](https://huggingface.co/maddyy2222/qwen-solar-app) (approximately 2.5 GB). On other systems point SOLAR_LLM_URL to a trusted local OpenAI-compatible chat completions endpoint. Study excerpts are sent to that endpoint when configured. Without an available local generator the app returns retrieved evidence with citations. Answers can contain mistakes and the source list should be checked.
+Open http://localhost:3000. Set PORT to choose another port. This is a final-year prototype. Use a production application server/reverse proxy, TLS and rate limits for a public deployment. For local generation on Windows, Linux or macOS, follow the [rank-16 adapter setup](#launch-and-evaluation) and use `python start_evidence.py` in place of `python server.py`. Alternatively set SOLAR_LLM_URL to a trusted OpenAI-compatible chat completions endpoint before starting server.py. Study excerpts are sent to that endpoint when configured. Without an available local generator the app returns retrieved evidence with citations. Answers can contain mistakes and the source list should be checked.
 
 ## Current weather and solar news
 

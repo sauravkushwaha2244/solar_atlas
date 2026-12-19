@@ -2,7 +2,9 @@
 
 Screen solar sites across India using P50/P90 electricity yield, NPV, IRR, LCOE and cited answers about project studies.
 
-[Watch the two-minute demo](https://raw.githubusercontent.com/sauravkushwaha2244/solar_atlas/main/docs/demo.mp4) · [Case study](docs/case-study.md) · [![CI](https://github.com/sauravkushwaha2244/solar_atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/sauravkushwaha2244/solar_atlas/actions/workflows/ci.yml)
+[Try Surya Atlas](https://surya-atlas.onrender.com/app) &middot; [Watch the two-minute demo](https://huggingface.co/spaces/maddyy2222/surya-atlas) · [Case study](docs/case-study.md) · [![CI](https://github.com/sauravkushwaha2244/solar_atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/sauravkushwaha2244/solar_atlas/actions/workflows/ci.yml)
+
+The free Render service may take a minute to wake up. Pick Pune under Reference sites to see yield and project value without signing in. Public study review returns cited excerpts. The optional Qwen adapter runs locally.
 
 | Choose a site | Review cash flows |
 | --- | --- |
