@@ -16,6 +16,7 @@
 *.pyc
 *.pt
 *.bin
+/solar-atlas/models/qwen3-4b-Q4_K_M.gguf
 *credential*
 *secret*
 .venv/

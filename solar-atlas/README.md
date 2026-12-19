@@ -59,9 +59,19 @@ The training examples ask about monthly weather values supplied in the prompt. T
 
 ### Launch and evaluation
 
-On Windows, place the merged Q4_K_M file in %LOCALAPPDATA%\surya-atlas-model\surya-4b-Q4_K_M.gguf. Run the following in separate PowerShell terminals from this directory.
+For the newer rank-16 Surya Evidence adapter on Windows, run `python start_evidence.py` from this directory. Open http://127.0.0.1:3000 when ready. Ctrl+C stops both services. The launcher uses Ollama's bundled llama-server and two files in the application's `models` directory. It also checks `%LOCALAPPDATA%\surya-atlas-model` for the base.
 
-    .\start-model.ps1
+- `qwen3-4b-Q4_K_M.gguf` is the unmodified Qwen3-4B-Instruct-2507 base.
+- `surya-evidence-r16.gguf` is the F16 adapter exported from `best-adapter` (rank 16, alpha 32, checkpoint 781).
+
+To rebuild the adapter, use a Python environment with llama.cpp conversion dependencies. Set the paths to your llama.cpp checkout, original Hugging Face base directory and PEFT adapter directory.
+
+    $models = "$env:LOCALAPPDATA\surya-atlas-model"
+    python "$llamaCpp\convert_lora_to_gguf.py" --base "$models\base" --outtype f16 --outfile ".\models\surya-evidence-r16.gguf" "$adapterDir"
+
+For separate terminals, `start-model.ps1` automatically selects this pair when the adapter exists. To run the older merged model explicitly, use the following commands in separate terminals.
+
+    .\start-model.ps1 -Model "$env:LOCALAPPDATA\surya-atlas-model\surya-4b-Q4_K_M.gguf"
 
     $env:SOLAR_MODEL = 'surya-4b'
     python server.py
