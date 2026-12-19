@@ -121,3 +121,7 @@ See the [model card](docs/model-card.md), [dataset card](docs/dataset-card.md), 
 ## Sources and credits
 
 The NASA Langley Research Center POWER Project, funded by NASA's Earth Science Division, supplied [monthly regional data](https://power.larc.nasa.gov/docs/services/api/temporal/monthly/) for 2001–2025. The archived CSV files omit the original API version and retrieval date. [Open-Meteo](https://open-meteo.com/) provides weather and elevation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with [API usage terms](https://open-meteo.com/en/terms). Site forecasts and slope estimates transform those data. Maps credit [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Natural Earth and GeoNames. See the technical guide for imagery, fonts, libraries and SJVN reports. The [Qwen license](solar-atlas/LICENSE-Qwen3) applies to the base model.
+
+## License
+
+The original Surya Atlas code is licensed under the [Apache License 2.0](LICENSE). Third-party models, libraries, fonts, maps and data retain their respective licenses and attribution requirements. See [Sources and credits](#sources-and-credits) and the [Qwen license](solar-atlas/LICENSE-Qwen3).
