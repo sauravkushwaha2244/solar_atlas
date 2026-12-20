@@ -48,8 +48,23 @@ if(route==='app'){
   });
  }
  showGroup(0);
+ const dialog=$('mapDialog');
+ $('centerMap').onclick=()=>map?.setView(marker.getLatLng(),Math.max(map.getZoom(),7),{animate:false});
+ $('expandMap').onclick=()=>{
+  dialog.append($('mapFrame'));
+  dialog.showModal();
+  resizeVisuals();
+ };
+ $('closeMap').onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{
+  $('mapDock').append($('mapFrame'));
+  resizeVisuals();
+  $('expandMap').focus({preventScroll:true});
+ });
  function updateSite(){
   const name=Object.keys(sites).find(k=>sites[k][0]===scenario.lat&&sites[k][1]===scenario.lon);
+  msg('mapSite',name||'Selected site');
+  marker?.setTooltipContent(name?name.split(',')[0]:'Selected site');
   msg('activeSite',(name||scenario.lat+'\u00b0 N, '+scenario.lon+'\u00b0 E')+' \u00b7 '+scenario.mw+' MW');
  }
  new MutationObserver(updateSite).observe($('siteDetails'),{childList:true});
@@ -60,6 +75,7 @@ if(route==='app'){
   if($('tornadoChart').offsetWidth)tornadoChart?.resize();
  }
  function display(key){
+  if(dialog.open)dialog.close();
   if(!links.has(key))key='site';
   for(const [name,link] of links){
    if(name===key)link.setAttribute('aria-current','page');

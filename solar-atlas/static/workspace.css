@@ -29,8 +29,8 @@
  #app .locationFields>*{min-width:0}
  #app .locationFields label,#app .assumption-grid label{margin:0;font-size:13px}
  #app .locationFields input,#app .locationFields select{padding:8px;font-size:14px}
- #app #map{height:clamp(215px,calc(100dvh - 526px),490px)}
- #app #map+small{margin:5px 0 0;font-size:12px}
+ #app #map{height:clamp(320px,calc(100dvh - 422px),660px)}
+ #app #locationGroup>small{margin:5px 0 0;font-size:12px}
  #app article:has(#terrain){display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:12px 18px}
  #app article:has(#terrain).offscreenPanel{display:none}
  #app article:has(#terrain) .cardhead{display:contents}
@@ -62,7 +62,7 @@
   #app{padding-top:8px}
   .mobileNav{display:flex;align-items:center;gap:12px;margin:0;font-size:14px}
   .mobileNav select{padding:8px;background:var(--green);color:white}
-  #app #map{height:260px}
+  #app #map{height:clamp(310px,46dvh,480px)}
  }
  @media(max-width:600px){
   #app .workTitle{flex-wrap:wrap}
@@ -94,9 +94,28 @@
   #app .workActions{gap:4px}
   #app .workActions button{padding:7px;font-size:12px}
   #activeSite{font-size:12px}
-  #app #map{height:clamp(185px,27vh,265px)}
+  #app #map{height:clamp(280px,39dvh,420px)}
  }
 }
 @media print{
  #workspaceRail,#workTitle,#settingsPanel,#workErrors{display:none!important}
 }
+#mapFrame{position:relative;isolation:isolate}
+#map .selectedPin{background:none;border:0;pointer-events:none}
+.selectedPin::before,.selectedPin::after{position:absolute;content:"";box-sizing:border-box}
+.selectedPin::before{width:30px;height:30px;border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#c54813;box-shadow:-2px 3px 6px #142a2970}
+.selectedPin::after{width:10px;height:10px;border-radius:50%;background:white;top:10px;left:10px}
+#map .siteTag{color:white;background:#103e33;border:1px solid white;padding:4px 9px;font:bold 13px/1.3 'DM Sans',sans-serif;border-radius:7px;box-shadow:0 2px 8px #142a293b;opacity:1!important}
+#map .siteTag:before{display:none}
+.mapActions{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+#app .mapActions button,#app #closeMap{display:flex;align-items:center;gap:6px;padding:0 10px;height:38px;font-size:13px;font-weight:650;border:1px solid #bacbc1;border-radius:9px;box-shadow:0 2px 5px #17282b22;color:var(--green);background:white}
+#app .mapActions button:hover,#app #closeMap:hover{background:#e9f4eb}
+.mapActions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body:has(#mapDialog[open]){overflow:hidden}
+#mapDialog{margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;color:var(--green);background:var(--cream)}
+#mapDialog[open]{display:flex;flex-direction:column}
+.mapBar{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;gap:8px}
+#app #closeMap{flex:none}
+#mapDialog #mapFrame{flex:1;min-height:0}
+#app #mapDialog #map{height:100%;border-radius:0}
+#app #mapDialog #expandMap{display:none}

@@ -151,7 +151,7 @@ async function calculate(){
  plot(chart,r,$('view').value);if(marker){
   const moved=!marker.getLatLng().equals([v.lat,v.lon]);
   marker.setLatLng([v.lat,v.lon]);
-  if(moved)map.setView(marker.getLatLng(),Math.max(6,map.getZoom()),{animate:false});
+  if(moved)map.setView(marker.getLatLng(),Math.max(7,map.getZoom()),{animate:false});
  }
  renderFinance(r);
  updateWeather();
@@ -256,7 +256,7 @@ async function workspace(){
  chart=echarts.init($('analysisChart'));
  tornadoChart=echarts.init($('tornadoChart'));
  map=L.map('map',{scrollWheelZoom:false,attributionControl:false})
-  .setView([scenario.lat,scenario.lon],6);
+  .setView([scenario.lat,scenario.lon],7);
  L.control.attribution({prefix:false}).addTo(map);
 
  // Keep the bundled outline visible beneath any missing map tiles.
@@ -275,7 +275,11 @@ async function workspace(){
   maxZoom:19,
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
  }).addTo(map);
- marker=L.circleMarker([scenario.lat,scenario.lon],{radius:7,color:'white',weight:2,fillColor:'#d86e32',fillOpacity:1}).addTo(map);
+ marker=L.marker([scenario.lat,scenario.lon],{
+  icon:L.divIcon({className:'selectedPin',iconSize:[30,38],iconAnchor:[15,38]}),
+  interactive:false,keyboard:false
+ }).addTo(map);
+ marker.bindTooltip('Selected site',{permanent:true,direction:'bottom',offset:[0,5],className:'siteTag'});
  map.on('click',guard(async e=>{const {lat,lng}=e.latlng;if(lat<6||lat>38||lng<67||lng>98)return;fillForm({lat:lat.toFixed(4),lon:lng.toFixed(4)});$('siteCity').value='custom';if($('siteform').reportValidity())await calculate()}));
  $('siteCity').onchange=guard(async()=>{const coords=sites[$('siteCity').value];if(coords){fillForm({lat:coords[0],lon:coords[1]});await calculate()}});
  $('siteform').onsubmit=guard(async e=>{e.preventDefault();await calculate()});$('view').onchange=()=>result&&plot(chart,result,$('view').value);

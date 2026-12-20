@@ -17,7 +17,17 @@
   <div class="stats"><div><small>P50 annual output</small><strong id="output">—</strong><small id="p90Output"></small></div><div><small>P50 net present value</small><strong id="npv">—</strong><small id="p90Npv"></small></div><div><small>Simple payback</small><strong id="pay">—</strong></div></div>
   <div id="settingsPanel" class="panel site-sidebar">
    <form id="siteform">
-   <div id="locationGroup"><div class="locationFields"><label>Search Indian places<input id="place" list="places" placeholder="City or town name" autocomplete="off"><datalist id="places"></datalist></label><label>Reference sites<select id="siteCity"></select></label><div class="pair"><label>Latitude<input name="lat" type="number" min="6" max="38" step="any" required></label><label>Longitude<input name="lon" type="number" min="67" max="98" step="any" required></label></div></div><div id="map" aria-label="Map of India for site selection"></div><small>Select a point on the map or enter coordinates.</small></div>
+   <div id="locationGroup"><div class="locationFields"><label>Search Indian places<input id="place" list="places" placeholder="City or town name" autocomplete="off"><datalist id="places"></datalist></label><label>Reference sites<select id="siteCity"></select></label><div class="pair"><label>Latitude<input name="lat" type="number" min="6" max="38" step="any" required></label><label>Longitude<input name="lon" type="number" min="67" max="98" step="any" required></label></div></div>
+<div id="mapDock">
+ <div id="mapFrame">
+  <div id="map" aria-label="Map of India for site selection"></div>
+  <div class="mapActions">
+   <button type="button" id="centerMap" title="Center on the selected site" aria-label="Center on the selected site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button>
+   <button type="button" id="expandMap" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Expand</button>
+  </div>
+ </div>
+</div>
+<dialog id="mapDialog" aria-label="Expanded site map"><div class="mapBar"><strong id="mapSite" aria-live="polite"></strong><button type="button" id="closeMap" autofocus>Close map</button></div></dialog><small>Select a point on the map or enter coordinates.</small></div>
    <div id="inputGroup"><div id="inputTabs" role="group" aria-label="Assumption groups"></div><div id="inputs"></div></div>
    </form>
   </div>
