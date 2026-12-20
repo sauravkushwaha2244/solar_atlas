@@ -277,7 +277,19 @@ async function workspace(){
  $('siteform').onsubmit=guard(async e=>{e.preventDefault();await calculate()});$('view').onchange=()=>result&&plot(chart,result,$('view').value);
  await calculate()
 }
-$('terrain').onclick=guard(async()=>{const {lat,lon}=scenario;msg('terrainText','Sampling elevations…');const r=await fetch('/api/terrain?lat='+lat+'&lon='+lon).then(r=>r.json());if(scenario.lat===lat&&scenario.lon===lon)msg('terrainText',r.error||('Mean elevation '+r.elevation+' m · Approximate local slope '+r.slope+'°. Four nearby samples; a parcel survey is needed for buildable area.'))});
+$('terrain').onclick=guard(async()=>{
+ const {lat,lon}=scenario, button=$('terrain');
+ const current=()=>scenario.lat===lat && scenario.lon===lon;
+ button.disabled=true;
+ msg('terrainText','Sampling elevations…');
+ try{
+  const response=await fetch('/api/terrain?'+new URLSearchParams({lat,lon}));
+  const r=await response.json();
+  if(current())msg('terrainText',r.error||('Mean elevation '+r.elevation+' m · Approximate local slope '+r.slope+'°. Four nearby samples from '+r.source+'. A parcel survey is needed for buildable area.'));
+ }catch{
+  if(current())msg('terrainText','Could not reach the terrain service. Check your connection and try again.');
+ }finally{button.disabled=false}
+});
 $('compare').onclick=guard(async()=>{
  const rv=$('revised').value,lv=$('limit').value;
  if(!rv||!lv||!$('matched').checked||!$('memo').value.trim()||Number(rv)<0||Number(lv)<0){msg('impact','Add the source excerpts, non-negative values and confirm that the allocations are comparable.');return}

@@ -4,6 +4,7 @@ from time import monotonic
 from collections import deque, OrderedDict
 from threading import Lock, BoundedSemaphore
 from risk import monte_carlo
+from terrain import terrain, TerrainUnavailable
 from urllib.error import HTTPError
 from urllib.parse import urlsplit,parse_qs
 from urllib.request import Request,urlopen
@@ -286,16 +287,17 @@ class Web(BaseHTTPRequestHandler):
             except (OSError, ParseError, ValueError, TypeError):
                 return self.emit({'error': 'The solar news feed is temporarily unavailable.'}, status=503)
             return self.emit({'articles': articles, 'summary_available': bool(os.getenv('GEMINI_API_KEY', '').strip())})
-        if path=='/api/terrain':
+        if path == '/api/terrain':
+            inputs = {key: values[0] for key, values in parse_qs(request_url.query).items()}
             try:
-                import math
-                p=parse_qs(urlsplit(self.path).query);lat=float(p['lat'][0]);lon=float(p['lon'][0])
-                if not 6<=lat<=38 or not 67<=lon<=98:raise ValueError()
-                dy=.00225;dx=dy/math.cos(math.radians(lat))
-                u='https://api.open-meteo.com/v1/elevation?latitude='+','.join(map(str,[lat+dy,lat-dy,lat,lat]))+'&longitude='+','.join(map(str,[lon,lon,lon+dx,lon-dx]))
-                with urlopen(u,timeout=8) as response:n,s,e,w=json.load(response)['elevation']
-                return self.emit(dict(slope=round(math.degrees(math.atan(math.hypot(n-s,e-w)/500)),1),elevation=round((n+s+e+w)/4)))
-            except Exception:return self.emit({'error':'Terrain service unavailable'},status=503)
+                lat = field(inputs, 'lat', 6, 38)
+                lon = field(inputs, 'lon', 67, 98)
+            except (KeyError, ValueError):
+                return self.emit({'error': 'Enter valid site coordinates.'}, status=400)
+            try:
+                return self.emit(terrain(lat, lon))
+            except TerrainUnavailable:
+                return self.emit({'error': 'Elevation samples could not be retrieved. Try again shortly.'}, status=503)
         if path.startswith('/data/') and path[6:] in WEATHER_CSVS:
             filename = path[6:]
             archive = ROOT / 'data' / (filename + '.gz')

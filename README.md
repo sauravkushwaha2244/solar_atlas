@@ -99,6 +99,10 @@ From the repository root run `docker build -t surya-atlas .` and `docker run --r
 
 Requests under /api/ are limited to 60 per minute per direct peer per process. The app ignores spoofable forwarded addresses. Configure per-client limits at a trusted proxy when sharing an origin. JSON logs omit query strings and bodies. From `solar-atlas`, install pytest and run `python -m pytest -q` and `python -m compileall -q .`.
 
+### Terrain checks
+
+Check terrain samples four nearby points with [Open-Meteo](https://open-meteo.com/en/docs/elevation-api). If that request fails or samples are missing, the server sends the same nearby coordinates to [Open Topo Data](https://www.opentopodata.org/datasets/srtm/) for NASA SRTM 90 m elevations. Each estimate uses one provider. Different elevation grids can produce different slopes. The server caches up to 2,048 successful site results in memory per process and omits coordinates from error logs. Use a parcel survey for site design.
+
 ## Evidence review and optional training
 
 Download the [checkpoint 781 PEFT and GGUF adapters](https://huggingface.co/maddyy2222/surya-evidence-r16) and the [synthetic training dataset](https://huggingface.co/datasets/maddyy2222/surya-evidence). The separate supplement belongs to the next experiment. It was excluded from checkpoint 781.
