@@ -148,7 +148,11 @@ async function calculate(){
  msg('p90Npv','P90 ₹'+r.p90_npv.toFixed(2)+' Cr');
  msg('budgetResult','');
  msg('siteDetails','Solar grid centre '+r.cell[1]+'° N, '+r.cell[0]+'° E · South-facing tilt '+r.tilt+'° · P50 and P90 from '+r.years.length+' weather years.');
- plot(chart,r,$('view').value);if(marker)marker.setLatLng([v.lat,v.lon]);
+ plot(chart,r,$('view').value);if(marker){
+  const moved=!marker.getLatLng().equals([v.lat,v.lon]);
+  marker.setLatLng([v.lat,v.lon]);
+  if(moved)map.setView(marker.getLatLng(),Math.max(6,map.getZoom()),{animate:false});
+ }
  renderFinance(r);
  updateWeather();
 }
@@ -252,7 +256,7 @@ async function workspace(){
  chart=echarts.init($('analysisChart'));
  tornadoChart=echarts.init($('tornadoChart'));
  map=L.map('map',{scrollWheelZoom:false,attributionControl:false})
-  .fitBounds([[6,67],[38,98]],{padding:[12,12]});
+  .setView([scenario.lat,scenario.lon],6);
  L.control.attribution({prefix:false}).addTo(map);
 
  // Keep the bundled outline visible beneath any missing map tiles.
@@ -367,7 +371,8 @@ if(route==='app'){
 if(route==='app'){
  const controls=[$('pin'),$('printCase'),$('runRisk'),$('save'),$('compare'),$('terrain'),$('qa').querySelector('button'),$('budgetSubmit')];
  function syncInputs(){const values=readForm();const dirty=Object.keys(values).some(k=>values[k]!==scenario[k]);controls.forEach(el=>el.disabled=dirty);
- if(dirty)msg('saveMsg','Calculate the edited inputs to update this assessment.')}
+ const reminder='Calculate the edited inputs to update this assessment.';
+ if(dirty||$('saveMsg').textContent===reminder)msg('saveMsg',dirty?reminder:'')}
  $('siteform').addEventListener('input',syncInputs);
  new MutationObserver(syncInputs).observe($('siteDetails'),{childList:true});
 }

@@ -315,7 +315,7 @@ class Web(BaseHTTPRequestHandler):
             arc=io.BytesIO()
             with zipfile.ZipFile(arc,'w',zipfile.ZIP_DEFLATED) as z:
                 files=list((ROOT/'static').glob('*'))+list((ROOT/'data').glob('*'))
-                files.extend(ROOT/name for name in ('README.md','requirements.txt','schema.sql','start-model.sh','start-model.ps1','evaluate_model.py','make_training_data.py','train_evidence.py','LICENSE-Qwen3','.gitignore','download.py','server.py','risk.py','engine.py','finance.py','review.py','live.py','validate.py'))
+                files.extend(ROOT/name for name in ('README.md','requirements.txt','schema.sql','start-model.sh','start-model.ps1','evaluate_model.py','make_training_data.py','train_evidence.py','LICENSE-Qwen3','.gitignore','download.py','server.py','terrain.py','risk.py','engine.py','finance.py','review.py','live.py','validate.py'))
                 for f in files:
                     if f.suffix.lower() != '.gguf' and f.is_file() and not f.is_symlink() and (f.name == '.gitignore' or not f.name.startswith('.')):z.write(f,'solar-atlas/'+str(f.relative_to(ROOT)))
             return self.emit(arc.getvalue(),'application/zip',filename='surya-atlas.zip')
