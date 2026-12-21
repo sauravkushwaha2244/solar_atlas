@@ -244,13 +244,13 @@ class Web(BaseHTTPRequestHandler):
         relative=self.path.removeprefix('/gateway')
         allowed=('/auth/v1/settings','/auth/v1/otp','/auth/v1/token','/auth/v1/verify','/auth/v1/signup','/auth/v1/user','/auth/v1/logout','/auth/v1/authorize','/auth/v1/.well-known/jwks.json','/rest/v1/solar_assessments')
         if urlsplit(relative).path not in allowed:return self.emit({'error':'Unknown endpoint'},status=404)
-        upstream='https://oieeppatpfaoqvkcafbq.supabase.co'+relative
+        upstream='https://pougdeuqsjagudgnclea.supabase.co'+relative
         if urlsplit(relative).path=='/auth/v1/authorize':
             self.send_response(302);self.send_header('Location',upstream);self.end_headers();return
         size=int(self.headers.get('Content-Length',0))
         if size>100000:return self.emit({'error':'Request too large'},status=413)
         headers={k:self.headers[k] for k in ('Authorization','Content-Type','Accept','Prefer','X-Client-Info','X-Supabase-Api-Version') if self.headers.get(k)}
-        headers['apikey']='sb_publishable_lM-EbHZBjkN8EzajQ4cbcQ_G-ES89a0'
+        headers['apikey']='sb_publishable_u8Rx_mnKYfCj8-w4W7s2AQ_GhJH9Fdj'
         req=Request(upstream,data=self.rfile.read(size) if self.command=='POST' else None,method=self.command,headers=headers)
         try:
             with urlopen(req,timeout=20) as response:self.emit(response.read(),'application/json',response.status)

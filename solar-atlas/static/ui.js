@@ -36,8 +36,8 @@ const path=location.pathname;
 const route=({'/':'home','/login':'auth','/app':'app','/methods':'methods'})[path]||'home';
 $(route).hidden=false;
 document.querySelectorAll('nav a').forEach(a=>{if(a.pathname===path)a.setAttribute('aria-current','page')});
-const SURL=location.origin+'/gateway',SKEY='sb_publishable_lM-EbHZBjkN8EzajQ4cbcQ_G-ES89a0';
-const sb=supabase.createClient(SURL,SKEY);
+const SURL=location.origin+'/gateway',SKEY='sb_publishable_u8Rx_mnKYfCj8-w4W7s2AQ_GhJH9Fdj';
+const sb=supabase.createClient(SURL,SKEY,{auth:{storageKey:'sb-pougdeuqsjagudgnclea-auth-token'}});
 const month='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const colors=['#b2c7af','#89aa9a','#c9a86e','#e47d43','#2e6457','#142e29'];
 function msg(id,value){$(id).textContent=value}
